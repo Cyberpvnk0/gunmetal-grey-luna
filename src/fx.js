@@ -525,17 +525,28 @@ export class Effects{
      }
    }
    // Stepping in floor blood leaves a bloody print that fades over 3s.
+   // The stride arms by distance, then fires on the first frame a foot is over
+   // blood, so narrow pools are not skipped between sparse step samples.
    if(gore&&!title){
      for(const p of g.actors){
+       // Stride counts real movement, so a body pressed against a wall leaves no prints.
+       const moved=Math.hypot(p.x-(p.bloodX??p.x),p.z-(p.bloodZ??p.z))
+       p.bloodX=p.x;p.bloodZ=p.z
        if(p.dead||p.z<h.z-14||p.z>h.z+10)continue
        const speed=Math.hypot(p.vx,p.vz)
        if(speed<1)continue
-       p.bloodStride=(p.bloodStride||0)+Math.min(7,speed)*dt
+       p.bloodStride=(p.bloodStride||0)+moved
        if(p.bloodStride<(p.dash?.28:1.2))continue
-       p.bloodStride=0;p.bloodLeft=!p.bloodLeft
-       const a=p.dash?p.slide:p.yaw,side=p.bloodLeft?.12:-.12
-       const x=p.x+cos(a)*side,z=p.z-sin(a)*side
-       if(this.bloodAt(x,z))this.fx.push({print:true,x,z,yaw:a,life:3})
+       const a=p.dash?p.slide:p.yaw
+       // Try the foot that is due first, then the other one.
+       for(const left of [!p.bloodLeft,p.bloodLeft]){
+         const side=left?.12:-.12
+         const x=p.x+cos(a)*side,z=p.z-sin(a)*side
+         if(!this.bloodAt(x,z))continue
+         p.bloodStride=0;p.bloodLeft=left
+         this.fx.push({print:true,x,z,yaw:a,life:3})
+         break
+       }
      }
    }
    let origin,muzzle,ray
