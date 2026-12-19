@@ -20,6 +20,7 @@ import {bounty,MAX_ARMOR,MAX_STIMS,STIM_HEAL,MAX_GUNS} from './economy.js'
 import {activeCoating,creditKill} from './mastery.js'
 import {payEnemy} from './story-cash.js'
 import {coatHit} from './coatings.js'
+import {rollDeathFx,coatingElement} from './death-fx.js'
 import {storyBullet,storyDamage} from './story-difficulty.js'
 import {cheatFlags} from './cheats.js'
 export const clamp=(v,a,b)=>Math.max(a,Math.min(v,b))
@@ -360,6 +361,11 @@ export class Game{
       if(p.coatingTrigger===this.trigger&&this.trigger)this.metric.elemental++
       this.cash+=reward.cash;this.xp+=reward.xp
       scatterCash(this,p,reward.cash,yaw)
+    }
+    if(!ally){
+      const element=p.strikeTrigger===this.trigger?p.strikeElement:p.coatingTrigger===this.trigger?coatingElement[p.coatingKind]:null
+      const fx=rollDeathFx(element,this.stats?.role==='Mage'?.25:.1,()=>this.visual())
+      if(fx){fx.born=p.age;p.deathFx=fx}
     }
     if(!p.offstage)this.emit('death',p,{...reward,yaw,hero:p===h,heavy:p.speed>4||p.kind==='boss',style:p.style,cuts:p.cuts,scale:p.impactScale})
     if(ally){

@@ -9,6 +9,7 @@ export function coatHit(g,h,p,kind,power,dx,dz,visible){
  if(!Object.hasOwn(bonus,kind))return power
  if(p.coatingTrigger===g.trigger)return power*p.coatingScale
  p.coatingTrigger=g.trigger
+ p.coatingKind=kind
  p.coatingScale=1
  if(g.rand()>=coatingChance)return power
  p.coatingScale+=bonus[kind]

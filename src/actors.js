@@ -11,6 +11,7 @@ import {cinemaMaterial,planes} from './cinema-material.js'
 import {act,handTarget,palm} from './acting.js'
 import {katana} from './katana.js'
 import {katana as bladeID} from '../multiplayer/rules.mjs'
+import {bodyLook} from './death-fx.js'
 
 // Local facing +Z. Two-link poses keep both wrists on target independently
 // of hip and shoulder motion. The stride advances in distance, not clock time.
@@ -587,6 +588,21 @@ function animate(r,p,dt,time,items,gore,map,story){
   // Preserve a rim on dark tailoring. A short warm response follows impact.
   material.emissive.setRGB(.004+.36*ouch+.057*wind,.005+.067*ouch+.006*wind,.009+.025*ouch)
 }
+const deathTint=new T.Color()
+// Elemental death look: tints and dims the body after animate() has run.
+function deathLook(r,p){
+  const fx=p.deathFx,m=r.material
+  if(!fx){
+    if(r.deathLook){r.deathLook=false;r.mesh.visible=true;m.color.setRGB(1,1,1);m.opacity=1;m.transparent=false}
+    return
+  }
+  const look=bodyLook(fx,p.age-fx.born),glow=deathTint.set(look.glow)
+  r.deathLook=true
+  m.color.setRGB(1,1,1).lerp(deathTint.set(look.tint),look.ta)
+  m.emissive.setRGB(.004+glow.r*look.ga,.005+glow.g*look.ga,.009+glow.b*look.ga)
+  m.opacity=look.alpha;m.transparent=look.alpha<1
+  r.mesh.visible=!look.hide
+}
 export function cast(scene){
   // Each shared prop mesh is built once, only if it appears on screen.
   const gunFinish=firearmMaterial()
@@ -628,6 +644,7 @@ export function cast(scene){
         if(framed)r.portrait.wound.value=gore?p.dialogue.stain||0:0
         r.epoch=epoch
         animate(r,p,max(0,min(.08,dt*(localFocus&&p.kind!=='hero'?.42:1))),time,items,gore,map,story)
+        deathLook(r,p)
         if(p.deployUntil>time)r.mesh.position.y=8*Math.max(0,(p.deployUntil-time-.42)/.68)**2
       }
       for(const r of live.values())if(r.epoch!==epoch)retire(r)

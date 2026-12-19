@@ -10,6 +10,7 @@ import {clamp} from './game.js'
 import {fallTime} from './actors.js'
 import {ModifierFX} from './modifier-fx.js'
 import {WoundFX} from './wounds.js'
+import {drawMotes} from './death-fx.js'
 
 const {PI,sin,cos,abs,min,max}=Math,turn=2*PI
 // Packed quads give street mist, surface decals and bursts three draws total.
@@ -271,6 +272,16 @@ export class Effects{
  modifier(type,x,z,dx,dz,endX,endZ,link=false){
    return this.modifiers.emit(type,x,z,dx,dz,endX,endZ,link)
  }
+ // Elemental death: the burst fires once; motes play while the corpse lasts.
+ deathFx(p,x,z,h,r,l,d){
+  const fx=p.deathFx,a=p.age-fx.born
+  if(!fx.spent&&a>=fx.burstAt){
+   fx.spent=true
+   if(fx.burst==='ring')this.blast(x,z,p.fall,14,false,1,fx.color)
+   else if(fx.burst==='shards')this.debris.burst(x,1.1,z,p.fall,fx.shard,16,r)
+  }
+  if(abs(z-h.z)<17)drawMotes(fx,x,z,a,l,d)
+ }
  blast(x,z,angle,n,blood,height=1.25,tint=0){
    const r=this.random
    // Enforce strict particle pool cap for silky horde performance
@@ -441,6 +452,7 @@ export class Effects{
    for(const p of g.actors){
      const {dead,age,fall:a}=p
      const {x,z}=p.rag?.center??p
+     if(p.deathFx)this.deathFx(p,x,z,h,r,l,d)
      if(dead&&!p.rideCar&&!this.landings.has(p.id)&&age>fallTime(p.style)){
        const nodes=p.rag?.nodes
        const grounded=nodes?min(nodes[1].p.y,nodes[3].p.y)<.254:

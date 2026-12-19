@@ -634,6 +634,7 @@ export function reactTo(g,h,p,w,power,yaw,center=h){
   if(mode===8)power*=1+.86*(1-p.hp/p.maxHp)
   if(w.cast&&g.stats.modifier!=='none')power=coatHit(g,h,p,g.stats.modifier,power,Math.sin(yaw),Math.cos(yaw),sees)
   p.impulse=mode===0?1.65:mode===4?.75:1
+  p.strikeElement=w.element;p.strikeTrigger=g.trigger
   g.hit(p,power,mode===4?angle(p,center):yaw,h)
   delete p.impulse
   if(!p.duel){
