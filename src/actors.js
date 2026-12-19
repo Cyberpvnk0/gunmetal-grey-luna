@@ -11,7 +11,7 @@ import {cinemaMaterial,planes} from './cinema-material.js'
 import {act,handTarget,palm} from './acting.js'
 import {katana} from './katana.js'
 import {katana as bladeID} from '../multiplayer/rules.mjs'
-import {bodyLook} from './death-fx.js'
+import {bodyLook,deathAge} from './death-fx.js'
 
 // Local facing +Z. Two-link poses keep both wrists on target independently
 // of hip and shoulder motion. The stride advances in distance, not clock time.
@@ -143,7 +143,7 @@ function separateWaist(hips,body,cut){
 function separateHead(p,body,head,cut,scale){
   const skull=p.rag?.nodes[4]
   if(!skull?.rotation){head.scale.setScalar(0);return}
-  const t=ease((p.age-p.rag.started)/(cut.duration+.22))
+  const t=ease((deathAge(p)-p.rag.started)/(cut.duration+.22))
   const side=p.seed<.5?1:-1
   // A single tilt onto the cheek, held through the last small bounce.
   restQ.setFromEuler(rot.set(.23,p.yaw+side*.34,side*1.44,'YXZ'))
@@ -175,7 +175,8 @@ function detach(r,p,cut){
   }
   // Move the three joints together in world space. The original sleeves,
   // shoes and hands stay bound to their own joints during the separate arc.
-  const t=unit(p.age/cut.duration),after=max(0,p.age-cut.duration)
+  const age=deathAge(p)
+  const t=unit(age/cut.duration),after=max(0,age-cut.duration)
   const bounce=abs(sin(19*after))*exp(-10*after)
   const travel=t*(1.32-.32*t)
   const angle=cut.yaw+.24*cut.spin*travel
@@ -205,7 +206,7 @@ function animate(r,p,dt,time,items,gore,map,story){
   const courier=hero&&story
   const hips=bones[J.hips],body=bones[J.body],head=bones[J.head]
   const scarf=bones[J.scarf]
-  const dead=p.dead,age=dead?p.age:0,kind=p.style|0
+  const dead=p.dead,held=dead&&deathAge(p)<0,age=dead?max(0,deathAge(p)):0,kind=p.style|0
   const yaw=p.yaw
   const s=sin(yaw),c=cos(yaw)
   const speed=hypot(p.vx,p.vz)
@@ -574,7 +575,7 @@ function animate(r,p,dt,time,items,gore,map,story){
   }
   if(!dead)r.cloth.pose(mesh,bones,time,dt,seed)
   else if(!r.dead)r.cloth.reset()
-  if(dead&&(!hero||p.impactScale!=null)&&map){
+  if(dead&&!held&&(!hero||p.impactScale!=null)&&map){
     p.rag??=new Ragdoll(r,p,map)
     p.rag.pose(r,age,gore)
   }
@@ -582,7 +583,7 @@ function animate(r,p,dt,time,items,gore,map,story){
     const size=(.093+.078*p.impactScale)*(.44+.56*ease(age/1.25))
     r.stain.set(cos(p.fall-yaw)*size,-sin(p.fall-yaw)*size,(p.exitBias??0)*.78,.332+.083*seed)
   }else r.stain.w=0
-  if(dead&&gore&&p.cuts)for(const cut of p.cuts)detach(r,p,cut)
+  if(dead&&!held&&gore&&p.cuts)for(const cut of p.cuts)detach(r,p,cut)
   r.dead=dead
   r.done=dead&&age>=(p.rag?.restAt??1.95)
   // Preserve a rim on dark tailoring. A short warm response follows impact.

@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {deathAge} from './death-fx.js'
 
 // All shatter, splinter, scrap and wound meshes share a bounded instance
 // pool. Use the simulation clock for both the suspension and the rebounds.
@@ -77,6 +78,15 @@ export class Debris{
    }
    if(this.parts.length>460)this.parts.splice(0,this.parts.length-460)
  }
+ // Cut wounds burst blood on the frame they open.
+ sprayCuts(cuts,yaw,r,fx){
+   for(const c of cuts){
+     const heavy=c.part==='waist'||c.part==='head'&&!c.whole
+     this.burst(c.x,c.y,c.z,yaw,'blood',heavy?23:9,r)
+     fx.blast(c.x,c.z,yaw,heavy?38:19,true,c.y)
+     fx.blast(c.x,c.z,yaw+PI,heavy?13:7,true,c.y)
+   }
+ }
  draw(g,dt,gore,fx){
    const r=fx.random,d=fx.dark.add
    for(const b of this.batches)b.start()
@@ -92,15 +102,16 @@ export class Debris{
        this.burst(p.x,p.y,p.z,e.yaw,p.kind,n,r,p)
        if(p.kind==='counter'||p.kind==='wood')this.burst(p.x,p.y,p.z,e.yaw,'glass',12,r,p)
      }
-     if(gore&&e.type==='death'&&e.cuts)for(const c of e.cuts){
-       const heavy=c.part==='waist'||c.part==='head'&&!c.whole
-       this.burst(c.x,c.y,c.z,e.yaw,'blood',heavy?23:9,r)
-       fx.blast(c.x,c.z,e.yaw,heavy?38:19,true,c.y)
-       fx.blast(c.x,c.z,e.yaw+PI,heavy?13:7,true,c.y)
-     }
+     // Held elemental deaths spray their cuts when the hold ends.
+     if(gore&&e.type==='death'&&e.cuts&&!e.held)this.sprayCuts(e.cuts,e.yaw,r,fx)
    }
    if(gore)for(const p of g.foes){
      if(!p.dead||!p.cuts)continue
+     const held=p.deathFx
+     if(held?.hold&&!held.sprayed&&deathAge(p)>=0){
+       held.sprayed=true
+       this.sprayCuts(p.cuts,p.fall,r,fx)
+     }
      for(const c of p.cuts){
        const s=c.socket,q=c.end
        if(!s)continue
@@ -112,11 +123,11 @@ export class Debris{
        if(waist)this.waistEdge(q,c.lowerQ)
        else this.batches[2].put(q.x,q.y,q.z,head?.115:.204,head?.087:.161,head?.116:.189,0,c.yaw,0,0xc02027)
        d(q.x,.076,q.z,waist?.4:.24,waist?.55:.32,c.yaw,0x030613,.48,0)
-       if(!c.landed&&p.age>=c.duration){
+       if(!c.landed&&deathAge(p)>=c.duration){
          c.landed=true;fx.blast(q.x,q.z,c.yaw,8,true,.14)
          fx.mark(q.x,q.z,waist?.46:.3,waist?.68:.43,c.yaw,0x64081c,.84,.33)
-       }else if(!c.landed&&p.age>(c.last||0)+.047){
-         c.last=p.age
+       }else if(!c.landed&&deathAge(p)>(c.last||0)+.047){
+         c.last=deathAge(p)
          fx.blast(q.x,q.z,c.yaw,2,true,q.y)
          if(waist)fx.blast(s.x,s.z,c.yaw,3,true,s.y)
        }

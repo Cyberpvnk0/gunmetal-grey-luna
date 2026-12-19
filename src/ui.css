@@ -1,5 +1,6 @@
 :root{--red:#ff3548;--white:#f7f4e9;--aqua:#62eeeb;--mono:"IBM Plex Mono",monospace;--cond:"Barlow Condensed",Impact,sans-serif;font-family:Barlow,sans-serif;font-synthesis:none;user-select:none;color:var(--white)}
-*{box-sizing:border-box}body{font-weight:500}body:after,#screen,#hud,#overlay,#hit{position:absolute;inset:0;pointer-events:none}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#5e6680 #161a2a}
+body{font-weight:500}body:after,#screen,#hud,#overlay,#hit{position:absolute;inset:0;pointer-events:none}
 body:after{content:"";background:radial-gradient(ellipse at 50% 47%,transparent 38%,rgba(1,1,16,.32) 80%,#040614ab),linear-gradient(#07081640,transparent 18%,transparent 77%,#05061670)}
 /* Keep the browser's image gestures off the rendered frame. The transparent
    play surface sits below menus and above both noninteractive canvases. */
@@ -154,12 +155,12 @@ body.play.arrival #hud .arrive{display:flex;align-items:end;padding:0 0 11vh 7vw
  .picks .runStats span:nth-child(n+6){display:none}
  .runDetails .runStats{grid-template-columns:repeat(auto-fit,minmax(68px,1fr))}
 }
-.stackList.full{display:grid;grid-template-columns:1fr;max-height:49vh;overflow:auto;gap:0;scrollbar-color:#74798d #262637}
+.stackList.full{display:grid;grid-template-columns:1fr;max-height:49vh;overflow:auto;gap:0}
 .full>span{border-top:1px solid #bebfff35;padding:.7em 0;gap:.82em}
 .full .glyph{width:1.85em;height:1.85em}
 .full small{display:block;margin-top:.22em;font-weight:500;color:#d0cfe0;font-size:.95em}
 .catalogue{width:min(1060px,100%)}
-.catalogue .rack{grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));overflow:auto;max-height:56vh;scrollbar-color:#74798d #262637;padding:.45em}
+.catalogue .rack{grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));overflow:auto;max-height:56vh;padding:.45em}
 .catalogue .asset .gun{height:clamp(40px,6.3vh,88px)}
 .catalogue .asset:disabled{opacity:.68}
 .catalogue .asset .specs{margin-top:.75em;font-size:clamp(10px,1.3vh,13px)}
@@ -247,7 +248,6 @@ body.play.arrival #hud .arrive{display:flex;align-items:end;padding:0 0 11vh 7vw
 
 /* Rose metal, smoked glass and reflected club lights */
 :root{--hair:1px solid #c5d9ff29;--frost:#dae3fa;--muted:#9ba6c0;--ruby:#ff4659;--night:#090e1b}
-#screen{scrollbar-color:#7c405a #151628;scrollbar-width:thin}
 #screen:not(.title){
  background:radial-gradient(ellipse at 4% 4%,#53142e44,transparent 50%),linear-gradient(101deg,#040615fa 3%,#06081bef 34%,#0d0f25a1 66%,#02071884);
  backdrop-filter:blur(7px) saturate(1.22)
@@ -463,7 +463,6 @@ kbd{border-color:#c7cce360;box-shadow:inset 0 -2px 0 #ced8ff19;background:#bbbfe
 .catalogue .asset>span:first-child,.sheet .asset.chosen>span:first-child{color:var(--cast)}
 .collections .catalogue .rack,.collections .storyRack .rack{max-height:53vh}
 .collections .storyRack{max-width:none}
-.sheet .rack{scrollbar-width:thin;scrollbar-color:#8591ab #171932}
 /* Combat */
 #hud{background:radial-gradient(ellipse 36% 25% at bottom left,#00041288,transparent),radial-gradient(ellipse 36% 25% at bottom right,#00041288,transparent)}
 .location .kicker{gap:.8em}
@@ -626,7 +625,7 @@ kbd{border-color:#c7cce360;box-shadow:inset 0 -2px 0 #ced8ff19;background:#bbbfe
 .sort label{text-transform:uppercase;color:#b8c1db}
 .sort select{color:var(--white);background:#151928;font:inherit;padding:.35em .6em;margin-left:.7em;border:var(--hair);cursor:pointer}
 .sort select:focus-visible{outline:1px solid var(--aqua)}
-.shopShelf{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#8d97b1 #2a3147;border-block:var(--hair)}
+.shopShelf{flex:1;min-height:0;overflow:auto;border-block:var(--hair)}
 .stock{display:grid;grid-template-columns:9% 15% 1fr 10% 14%;width:100%;align-items:center;text-transform:uppercase;font:500 clamp(12px,1.87vh,18px) var(--mono);padding:.82em 1.25em .82em 0;border-left:3px solid var(--tier);background:linear-gradient(95deg,color-mix(in srgb,var(--tier) 9%,#101422),#0b0e1ada 32%);gap:1%}
 .stock .weaponBars{--wb-cols:3;--wb-gap:.66em;font-size:clamp(13px,1.96vh,18px)}
 .stock .shopCost{display:grid;justify-items:end;gap:.35em;padding-right:.7em}

@@ -1,6 +1,7 @@
 import {responses} from './strikes.js'
 import {Vector3 as V,Quaternion,Matrix4} from 'three'
 import {J} from './wardrobe.js'
+import {deathAge} from './death-fx.js'
 
 // Four corners hold the torso together. The head, knees, feet, elbows and
 // hands are independent masses. All positions and contacts are in world space.
@@ -225,7 +226,7 @@ export class Ragdoll{
     this.map=map
     this.scale=mesh.scale.x
     this.nodes=[];this.links=[];this.limbs=[]
-    this.clock=p.age
+    this.clock=deathAge(p)
     this.center=new V()
     const s=this.scale,dx=Math.sin(p.fall),dz=Math.cos(p.fall)
     const headCut=p.cuts?.find(c=>c.part==='head')

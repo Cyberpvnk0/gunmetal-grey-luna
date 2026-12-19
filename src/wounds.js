@@ -1,5 +1,6 @@
 import {Vector3} from 'three'
 import {wallDist} from './game.js'
+import {deathAge} from './death-fx.js'
 
 const {sin,cos,min,max,abs,hypot}=Math
 const hip=new Vector3(),right=new Vector3(),up=new Vector3(),front=new Vector3()
@@ -56,7 +57,7 @@ export class WoundFX{
   }
   pulse(p,site,fx,map,low){
     if(!woundPoint(p,site,origin,normal))return
-    const r=fx.random,s=p.impactScale,progress=p.age/p.bleedTime
+    const r=fx.random,s=p.impactScale,progress=deathAge(p)/p.bleedTime
     const pressure=(1-.74*progress)*(.86+.28*r())
     const weight=.78+.57*s
     // Vary the arc as the local normal changes. Near vertical, let the
@@ -85,21 +86,21 @@ export class WoundFX{
   draw(g,dt,fx){
     const low=fx.view.limited||fx.view.quality<2
     for(const p of g.foes){
-      if(!p.dead||!p.bleedTime||p.age>=p.bleedTime||abs(p.z-g.hero.z)>17||
+      if(!p.dead||!p.bleedTime||deathAge(p)<0||deathAge(p)>=p.bleedTime||abs(p.z-g.hero.z)>17||
          p.rideWound&&p.rideWound.z>14)continue
       let state=this.states.get(p)
       if(!state){
         state={next:.045,index:0}
         this.states.set(p,state)
       }
-      if(p.age<state.next)continue
+      if(deathAge(p)<state.next)continue
       // A follow-up can move the next pulse to a different joint, but
       // never restarts the original timer or creates an extra emitter.
       const site=p.lastWound??(p.cuts?.length?p.cuts[state.index%p.cuts.length]:null)
       this.pulse(p,site,fx,g.map,low)
       p.lastWound=null
       state.index++
-      state.next=p.age+.13+.15*p.age/p.bleedTime+fx.random()*.089
+      state.next=deathAge(p)+.13+.15*deathAge(p)/p.bleedTime+fx.random()*.089
     }
     if(!this.count)return
     const m=fx.view.cam.matrixWorld.elements

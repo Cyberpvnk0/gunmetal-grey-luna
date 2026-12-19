@@ -20,7 +20,7 @@ import {bounty,MAX_ARMOR,MAX_STIMS,STIM_HEAL,MAX_GUNS} from './economy.js'
 import {activeCoating,creditKill} from './mastery.js'
 import {payEnemy} from './story-cash.js'
 import {coatHit} from './coatings.js'
-import {rollDeathFx,coatingElement} from './death-fx.js'
+import {rollDeathFx,coatingElement,deathAge} from './death-fx.js'
 import {storyBullet,storyDamage} from './story-difficulty.js'
 import {cheatFlags} from './cheats.js'
 export const clamp=(v,a,b)=>Math.max(a,Math.min(v,b))
@@ -341,11 +341,20 @@ export class Game{
     p.pendingSwing=p.brawl=null
     p.dead=true;p.hp=0;p.lastImpact=this.trigger;p.fall=yaw;p.style=Math.floor(this.visual()*10);p.dash=p.reload=0
     if(ally)p.sprinting=false
+    // Elemental kills are rolled first so the cut and slide logic can see the hold.
+    if(!ally){
+      const element=p.strikeTrigger===this.trigger?p.strikeElement:p.coatingTrigger===this.trigger?coatingElement[p.coatingKind]:null
+      const fx=rollDeathFx(element,this.stats?.role==='Mage'?.25:.1,()=>this.visual())
+      if(fx){fx.born=p.age;p.deathFx=fx}
+    }
     if(ally){
       p.cuts=[]
       p.speed=clamp(dmg*.055,2.3,6.3)
       if(p.style===6||p.style===9)p.speed+=1.65
-    }else this.fallResponse(p,h.gun,yaw,offset)
+    }else{
+      this.fallResponse(p,h.gun,yaw,offset)
+      if(p.deathFx?.hold)p.vx=p.vz=0
+    }
     const reward=this.run&&p!==h?{...bounty(p.kind)}:null
     if(reward){
       const e=this.stats.evo
@@ -362,12 +371,7 @@ export class Game{
       this.cash+=reward.cash;this.xp+=reward.xp
       scatterCash(this,p,reward.cash,yaw)
     }
-    if(!ally){
-      const element=p.strikeTrigger===this.trigger?p.strikeElement:p.coatingTrigger===this.trigger?coatingElement[p.coatingKind]:null
-      const fx=rollDeathFx(element,this.stats?.role==='Mage'?.25:.1,()=>this.visual())
-      if(fx){fx.born=p.age;p.deathFx=fx}
-    }
-    if(!p.offstage)this.emit('death',p,{...reward,yaw,hero:p===h,heavy:p.speed>4||p.kind==='boss',style:p.style,cuts:p.cuts,scale:p.impactScale})
+    if(!p.offstage)this.emit('death',p,{...reward,yaw,hero:p===h,heavy:p.speed>4||p.kind==='boss',style:p.style,cuts:p.cuts,scale:p.impactScale,held:!!p.deathFx?.hold})
     if(ally){
       if(this.party){
         p.downed=true;p.revive=0;p.age=0;p.vx=p.vz=0
@@ -1459,7 +1463,7 @@ export class Game{
         a.shove-=push
       }
       a.hurt=Math.max(0,a.hurt-t*3.7);a.recoil=Math.max(0,a.recoil-t*8)
-      if(a.dead){a.age+=t;if(a.age<.7&&!(a.launch>0)){const r=a.speed*Math.exp(-a.age*6)*t;move(this.map,a,r*Math.sin(a.fall),r*Math.cos(a.fall))}}
+      if(a.dead){a.age+=t;const f=deathAge(a);if(f>=0&&f<.7&&!(a.launch>0)){const r=a.speed*Math.exp(-f*6)*t;move(this.map,a,r*Math.sin(a.fall),r*Math.cos(a.fall))}}
     }
     if(this.finish)return
     // Simulation time keeps delayed bursts paused during card drafts and in sync with Focus.

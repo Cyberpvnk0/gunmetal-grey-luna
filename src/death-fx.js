@@ -21,16 +21,21 @@ const variants={
 const shards={Ice:'glass',Earth:'counter'}
 // Lethal hits carry their element from a Mage cast or a coating.
 export const coatingElement={fire:'Fire',cold:'Ice',electric:'Lightning'}
+// Physical deaths hold the body upright for a beat before the ragdoll takes over.
+const holds={Fire:.9,Void:.9,Ice:.9}
+// Ragdoll and cut time, measured from the end of the hold.
+export const deathAge=p=>p.age-(p.deathFx?.hold||0)
 
 // Rolls the death look for a lethal hit. Mage 25%, other element users 10%.
 export function rollDeathFx(element,chance,rand){
   if(!element||!variants[element]||rand()>=chance)return null
   const [body,motes,burst]=variants[element][floor(rand()*3)]
-  const dur=2+rand()
+  const dur=2+rand(),hold=holds[element]||0
   return {
     element,body,motes,dur,color:tints[element],seed:rand()*100,
     burst,shard:shards[element],
-    burstAt:burst==='shards'?(body==='calcify'?.9:.84)*dur:.2,
+    burstAt:burst==='shards'?hold||(body==='calcify'?.9:.84)*dur:.2,
+    hold,shatter:element==='Ice'||element==='Void',roll:element==='Fire',
     spent:false,born:0
   }
 }
@@ -53,7 +58,10 @@ const modes={
 
 // Body material state for a dying actor, from the look's age (seconds).
 export function bodyLook(fx,age){
-  return modes[fx.body](min(1,age/fx.dur),age,fx.color)
+  const look=modes[fx.body](min(1,age/fx.dur),age,fx.color)
+  // A shattered body stays on the rig, so its cut pieces carry the look.
+  if(fx.shatter)look.hide=false
+  return look
 }
 
 // Motes drift around the corpse. Each draws with the glow (l) or dark (d) field.

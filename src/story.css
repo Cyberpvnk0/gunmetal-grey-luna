@@ -112,7 +112,7 @@ body.frequency #screen.talk:before{display:none}
 .favor small,.files small,.caseLead small{color:#7bfff2}
 .favor b{font-size:clamp(20px,1.68vw,32px)}
 .favor:disabled{opacity:.55}
-.files{max-height:54vh;overflow:auto;scrollbar-color:#9a4058 #121526}
+.files{max-height:54vh;overflow:auto}
 .files article{padding:1.24em}
 .files p{margin:.34em 0}
 .files em{color:#ffcb8d}

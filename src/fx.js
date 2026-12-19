@@ -10,7 +10,7 @@ import {clamp} from './game.js'
 import {fallTime} from './actors.js'
 import {ModifierFX} from './modifier-fx.js'
 import {WoundFX} from './wounds.js'
-import {drawMotes} from './death-fx.js'
+import {drawMotes,deathAge} from './death-fx.js'
 
 const {PI,sin,cos,abs,min,max}=Math,turn=2*PI
 // Packed quads give street mist, surface decals and bursts three draws total.
@@ -296,6 +296,15 @@ export class Effects{
    this.marks.push({x,z,w,d,a,color,alpha,grow,mode,t:0})
    if(this.marks.length>1020)this.marks.shift()
  }
+ // Every floor mark is blood except the brass casings.
+ bloodAt(x,z){
+   for(const s of this.marks){
+     if(s.color===0xe6ac55)continue
+     const r=Math.max(s.w,s.d)*.5,dx=x-s.x,dz=z-s.z
+     if(dx*dx+dz*dz<r*r)return true
+   }
+   return false
+ }
  propImpact(e,p){
    if(!p)return
    const r=this.random,k=e.kind??p.kind,heavy=e.stage===2
@@ -450,7 +459,7 @@ export class Effects{
    for(let i=used;i<this.stims.length;i++)this.stims[i].visible=false
    for(let i=boxes;i<this.supplies.length;i++)this.supplies[i].visible=false
    for(const p of g.actors){
-     const {dead,age,fall:a}=p
+     const {dead,fall:a}=p,age=deathAge(p)
      const {x,z}=p.rag?.center??p
      if(p.deathFx)this.deathFx(p,x,z,h,r,l,d)
      if(dead&&!p.rideCar&&!this.landings.has(p.id)&&age>fallTime(p.style)){
@@ -513,6 +522,20 @@ export class Effects{
        if(p===h||p.kind==='runner'){
          for(let i=0;i<(p.dash?5:3);i++)this.fx.push({drop:true,x,y:.09,z,vx:r()*2-1-.18*p.vx,vz:r()*2-1-.18*p.vz,vy:1+r()*1.42,life:.43,yaw:r()*turn,size:.011+r()*.014})
        }
+     }
+   }
+   // Stepping in floor blood leaves a bloody print that fades over 3s.
+   if(gore&&!title){
+     for(const p of g.actors){
+       if(p.dead||p.z<h.z-14||p.z>h.z+10)continue
+       const speed=Math.hypot(p.vx,p.vz)
+       if(speed<1)continue
+       p.bloodStride=(p.bloodStride||0)+Math.min(7,speed)*dt
+       if(p.bloodStride<(p.dash?.28:1.2))continue
+       p.bloodStride=0;p.bloodLeft=!p.bloodLeft
+       const a=p.dash?p.slide:p.yaw,side=p.bloodLeft?.12:-.12
+       const x=p.x+cos(a)*side,z=p.z-sin(a)*side
+       if(this.bloodAt(x,z))this.fx.push({print:true,x,z,yaw:a,life:3})
      }
    }
    let origin,muzzle,ray
@@ -688,7 +711,7 @@ export class Effects{
    else if(this.wounds.count)this.wounds.reset()
    for(let i=this.fx.length-1;i>=0;i--){
      const q=this.fx[i]
-     if(!gore&&q.blood){this.fx[i]=this.fx.at(-1);this.fx.pop();continue}
+     if(!gore&&(q.blood||q.print)){this.fx[i]=this.fx.at(-1);this.fx.pop();continue}
      if(q.skid){
        const fade=q.life/.235
        for(let side=-1;side<=1;side+=2){
@@ -722,6 +745,8 @@ export class Effects{
          l(x,y,z,.026,.093,buy?a:0,k,fade*2,1,1)
          if(heal&&j%3===0)l(x,y,z,.071,.024,0,0xc0ffe4,fade*1.62,1,1)
        }
+     }else if(q.print){
+       d(q.x,.079,q.z,.13,.24,q.yaw,0x5a0716,Math.max(0,q.life/3)*.78)
      }else if(q.ripple){
        const s=.09+(.44-q.life)*.63
        l(q.x,.087,q.z,s,s,0,0xa8cfff,q.life*.7,5)

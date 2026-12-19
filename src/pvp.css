@@ -23,7 +23,7 @@ body.arena #screen,body.arena #hud,body.arena #overlay{display:none}
 #nd-pvp .nd-rank small{color:var(--mint)}
 .nd-rank i{display:block;background:#25364b;height:4px;margin-top:.45em}.nd-rank i i{background:var(--mint)}
 .nd-columns{flex:1;min-height:0;display:flex;justify-content:space-between;align-items:stretch;padding:0 5.5vw}
-.nd-panel{align-content:center;overflow:auto;scrollbar-width:thin;scrollbar-color:#414e70 #0a101c;padding:3.5vh .9em 4vh .35em;width:min(53%,52em)}
+.nd-panel{align-content:center;overflow:auto;padding:3.5vh .9em 4vh .35em;width:min(53%,52em)}
 .nd-player{align-self:end;margin:0 2.3% 5vh 0;width:min(34%,30em)}
 .nd-card{overflow:hidden;isolation:isolate;display:flex;position:relative;gap:.5em;align-items:center;justify-content:space-between;
  border:1px solid color-mix(in srgb,var(--ink) 52%,transparent);border-left:4px solid var(--ink);padding:.87em 1em;background:linear-gradient(110deg,#090b19 14%,var(--tone));box-shadow:0 10px 22px #0006}
@@ -68,7 +68,7 @@ body.arena #screen,body.arena #hud,body.arena #overlay{display:none}
 .nd-bench-title,.nd-vs,.nd-guide{display:flex;align-items:center;justify-content:space-between;gap:.5em}
 #nd-pvp .nd-bench-title h2{margin-bottom:.26em}
 .nd-bench-title span{color:var(--mint)}
-.nd-bench{min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#465478 #101623;padding:.12em .9em .5em .18em}
+.nd-bench{min-height:0;overflow:auto;padding:.12em .9em .5em .18em}
 .nd-spec{
  --tone:var(--mint);display:grid;grid-template-columns:32% minmax(0,1fr);align-items:stretch;
  background:linear-gradient(107deg,#0d1e32ea,#121b30ec 52%,#080e1bec);border:var(--line);
