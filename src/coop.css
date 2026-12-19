@@ -1,0 +1,32 @@
+.splash:has([data-act=coop]) h1{font-size:min(18.25vh,13.5vw);margin-block:0 4.2vh}
+.splash:has([data-act=resume-run]) .entry{min-height:4.6vh;padding-block:.26em}
+.splash:has([data-act=resume-run]) h1{font-size:min(16.5vh,13.5vw)}
+.crewLoss{pointer-events:none;position:fixed;top:8vh;left:50%;z-index:58;transform:translateX(-50%);padding:.75em 1.3em;background:#0b0e19ee;border-bottom:2px solid var(--red);font:500 14px var(--mono)}
+#screen.coop{background:linear-gradient(115deg,#090818f5,#080f20c9 64%,#16253277);backdrop-filter:blur(5px)}
+.crewRoom{max-width:1000px}
+.crewRoom .casegrid{grid-template-columns:1.15fr 1fr}
+.crewRoom label,.crewPause small,#roster,.seats small,.seats i{font:500 clamp(11px,1.36vh,16px) var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#abc0cd}
+.crewRoom input{box-sizing:border-box;display:block;width:100%;min-width:6.2em;border:1px solid #83e9ff40;border-left:3px solid #70f5e6;background:#050818ac;color:#e7ebfa;padding:.72em;margin:.5em 0 .6em;font:500 clamp(17px,1.5vw,21px) var(--mono)}
+.crewRoom button.frequencyBtn{padding:.75em .9em}
+.dial{display:grid;grid-template-columns:1.1fr .9fr;align-items:end;gap:1em;border-top:var(--hair);margin-top:1.8em;padding-top:1.15em}
+.dial input{margin-bottom:0;text-transform:uppercase;letter-spacing:.16em}
+.crewRoom #roomCode{font:700 clamp(47px,min(8vh,6.5vw),87px) var(--cond);letter-spacing:.17em;color:var(--aqua);user-select:text}
+.crewRoom #crewError{color:#ff988e;margin-bottom:0}
+.crewRoom #crewError:empty{display:none}
+.seats,#roster ul{list-style:none;padding:0}
+.crewRoom .seats li,#roster li:not([hidden]){display:flex;align-items:center;gap:1em;border-bottom:1px solid #d1eff523;padding:.68em .1em}
+.seats li:not(.online){opacity:.44}
+.seats b,#roster b{max-width:16ch;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.seats i,#roster i{color:var(--seat);font-style:normal}
+.seats small,#roster li small{margin-left:auto}
+.crewPause{background:#0d1526;color:white;border:var(--hair);border-top:2px solid var(--aqua);width:min(410px,84vw);padding:2em;cursor:default}
+.crewPause small{display:block;margin-bottom:1em}
+.crewPause::backdrop{background:#05051999}
+#roster{position:absolute;z-index:3;top:32%;left:var(--g,4vw);pointer-events:none;text-shadow:0 1px 3px #000;letter-spacing:.01em;color:white}
+body:not(.play) #roster,#roster li[hidden],#guestCinema .ndButtons{display:none}
+#roster ul{margin:.5em 0;min-width:clamp(138px,15vw,192px)}
+#roster>small{color:#f1fffd;font-size:1em;letter-spacing:.12em;text-shadow:0 1px 4px #020616}
+#roster li:not([hidden]){gap:.55em;background:linear-gradient(90deg,#060b18b9,#040e198a);padding:.44em .66em;border-left:2px solid var(--seat);margin-bottom:3px}
+#roster .needs{color:#ff9393}
+#roster li small{font-size:.9em}
+@media(max-width:770px){.crewRoom .casegrid{grid-template-columns:1fr}.crewRoom .caseLead{padding:1em}#roster{left:1.2vw;font-size:9px}#roster b{max-width:9ch}}

@@ -1,0 +1,18 @@
+NIGHT DEBT enemy voice recordings
+
+The short vocal reactions in voices/reactions.mp3 use the CC0 1.0 public
+domain dedication offered by the performers on OpenGameArt.
+
+Male Grunt/Yelling sounds by HaelDB
+https://opengameart.org/content/male-gruntyelling-sounds
+https://lpc.opengameart.org/comment/96164
+
+grunts of male death and pain by thebardofblasphemy
+https://lpc.opengameart.org/node/4089
+
+CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The game uses 22 selected excerpts, trimmed, equalized, pitch and level
+adjusted, faded and combined into a mono sound bank. All recordings play
+from the game itself.

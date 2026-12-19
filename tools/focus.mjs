@@ -1,0 +1,41 @@
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+
+const browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-gpu']})
+try{
+  const page=await browser.newPage({viewport:{width:1152,height:648}})
+  const errors=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  await page.goto(process.argv[2]||'http://127.0.0.1:4196/')
+  await page.click('[data-act=start]')
+  await page.mouse.move(940,340)
+  const rounds=async()=>Number(await page.textContent('#rounds'))
+  const waitForShot=(n,slow)=>page.waitForFunction(([n,slow])=>
+    document.body.classList.contains('slow')===slow&&Number(document.querySelector('#rounds').textContent)<n,[n,slow],{timeout:6000})
+  await page.mouse.down({button:'right'})
+  await page.waitForSelector('body.play.slow')
+  const initial=await rounds()
+  await page.mouse.down()
+  await waitForShot(initial-1,true)
+  await page.mouse.up()
+  const stopped=await rounds()
+  await page.waitForTimeout(360)
+  assert.equal(await rounds(),stopped)
+  assert.ok(await page.locator('body.slow').count())
+  await page.mouse.click(940,340)
+  await waitForShot(stopped,true)
+  await page.mouse.up({button:'right'})
+  await page.waitForSelector('body.play:not(.slow)')
+  console.log('Focus first, held fire, independent release and single tap passed')
+  await page.mouse.down()
+  await waitForShot(stopped-1,false)
+  const before=await rounds()
+  await page.mouse.down({button:'right'})
+  await waitForShot(before,true)
+  const during=await rounds()
+  await page.mouse.up({button:'right'})
+  await waitForShot(during,false)
+  await page.mouse.up()
+  assert.deepEqual(errors,[])
+  console.log('Fire first, enter and leave focus while firing passed')
+}finally{await browser.close()}

@@ -1,0 +1,9 @@
+reports/
+tools/
+dist/
+work/
+node_modules/
+*.cmd
+*.log
+*.md
+serve.mjs

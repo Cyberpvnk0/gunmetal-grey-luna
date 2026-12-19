@@ -1,0 +1,35 @@
+.weaponBars.weaponBars{
+  display:grid;grid-template-columns:repeat(var(--wb-cols,2),minmax(0,1fr));
+  gap:var(--wb-gap,.74em) 1.3em;min-width:0;text-align:left;
+  font-size:inherit;text-transform:none;letter-spacing:normal;width:100%
+}
+.weaponBars .weaponMetric{
+  --bar-color:#74dce8;display:grid;gap:.37em;min-width:0;
+  font:500 max(10px,.82em)/1.2 Barlow,sans-serif;letter-spacing:0;color:#c5d2e5
+}
+.weaponBars .weaponMetric.up{--bar-color:#6cf8ba}
+.weaponBars .weaponMetric.down{--bar-color:#ff8790}
+.weaponBars .wbLine{display:flex;align-items:baseline;justify-content:space-between;gap:.24em}
+.weaponBars .wbLine,.weaponBars .wbLine>span{font:inherit;color:inherit;letter-spacing:0}
+.weaponBars [data-stat=damage] .wbLine>span:first-child{flex:1;container-type:inline-size}
+.weaponBars .wbLine .wbBase{display:none;color:#adbed4;font:inherit}
+@container (min-width:10em){
+  .weaponBars .wbLine .wbBase{display:inline}
+}
+.weaponBars .wbLine .wbValue{
+  color:#f5f8ff;font:500 max(10px,.94em)/1.15 var(--mono,monospace);white-space:nowrap;
+  font-variant-numeric:tabular-nums
+}
+.weaponBars :is(.up,.down) .wbValue{color:var(--bar-color)}
+.weaponBars .weaponMetric .wbBar{
+  position:relative;display:block;height:clamp(4px,.41em,8px);
+  background:#42516c8a;isolation:isolate
+}
+.weaponBars .wbBar:before{
+  content:"";position:absolute;inset:0;background:linear-gradient(90deg,#8abed6 0 min(var(--wb-ref),var(--wb-fill)),
+    var(--bar-color) min(var(--wb-ref),var(--wb-fill)) max(var(--wb-ref),var(--wb-fill)),transparent max(var(--wb-ref),var(--wb-fill)));
+  mask:repeating-linear-gradient(90deg,#000 0 calc(10% - 1px),transparent calc(10% - 1px) 10%);
+}
+.weaponBars :is(.up,.down) .wbBar:after{
+  content:"";position:absolute;left:calc(var(--wb-ref) - 1px);inset-block:-2px;width:2px;background:white
+}

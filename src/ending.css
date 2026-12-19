@@ -1,0 +1,8 @@
+.ndFilm.ndEnding .ndLocation{border-color:var(--cut)}
+.ndEnding .ndLocation strong{color:var(--cut)}
+.ndEnding .ndTrack i{background:var(--cut)}
+.ndEnding .ndEndTitle{display:grid;justify-items:center;gap:1.75vh;opacity:0;text-transform:uppercase;text-shadow:0 0 3em #080813}
+.ndEndTitle b{font:500 clamp(10px,1.4vw,23px) var(--mono);letter-spacing:.22em;color:var(--cut)}
+.ndEndTitle strong{font:900 min(8.4vw,12vh)/1 var(--cond);letter-spacing:.01em;transform:skewX(-8deg);color:#fff5ec}
+.ndFilm.ndEnding .ndCaption span{max-width:68ch}
+@media(max-width:720px){.ndFilm.ndEnding .ndCaption{bottom:8.5vh}.ndFilm.ndEnding .ndCaption span{font-size:clamp(13px,2.86vw,16px)}}

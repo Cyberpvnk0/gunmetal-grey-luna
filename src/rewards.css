@@ -1,0 +1,9 @@
+#hud .score:has(.bounty){min-width:clamp(122px,18vh,206px)}
+#hud .bounty strong{transform-origin:left center;font-variant-numeric:tabular-nums}
+#hud .bounty small{transform-origin:right center}
+#hud .score .bar{height:clamp(4px,.62vh,7px);background:#162336;box-shadow:0 1px 4px #020309;overflow:visible}
+#progress{background:linear-gradient(90deg,#167e96,#1ae7d6 76%,#c3fff8);box-shadow:0 0 6px #4cd8cd77}
+#hud .score .bar:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(to right,transparent 0 calc(10% - 1px),#151c3055 calc(10% - 1px) 10%)}
+#rankup{position:absolute;right:calc(100% + 1.3em);top:52%;color:#042128;opacity:0;font:900 clamp(17px,2.55vh,28px)/1 var(--cond);white-space:pre;padding:.43em 1em .43em 1.3em;letter-spacing:.055em;clip-path:polygon(10% 0,100% 0,92% 100%,2% 100%);background:linear-gradient(102deg,white 12%,#67fff2 12%,#a7ffe3 90%,white 90%)}
+#hud #gain{white-space:pre;line-height:1.55;text-shadow:0 1px 5px #210d02}
+@media(max-aspect-ratio:6/5){#rankup{right:0;top:calc(100% + .5em)}}

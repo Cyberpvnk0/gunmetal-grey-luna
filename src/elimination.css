@@ -1,0 +1,23 @@
+.ndElimination{--edge:#75fcf2;position:absolute;z-index:0;pointer-events:none;bottom:10vh;left:50%;width:min(44vw,22em);transform:translateX(-50%);filter:drop-shadow(0 5px 12px #0008);font-size:clamp(12px,min(1.2vw,2.1vh),22px);animation:ndPlateIn 1.78s both}
+.ndElimination.multi{--edge:#ffce72}
+.ndPlate{position:relative;overflow:hidden;display:flex;align-items:center;gap:.88em;padding:.52em 1.4em .52em 1em;color:var(--edge);background:linear-gradient(100deg,#273451ee,#080e1bfa 26%,#0d1526f7 69%,#203347ed);clip-path:polygon(1.25em 0,100% 0,calc(100% - 1.25em) 100%,0 100%,0 1.25em);border-top:1px solid var(--edge)}
+.ndPlate:before,.ndPlate:after{content:"";position:absolute;bottom:0;left:0}
+.ndPlate:before{width:100%;height:2px;background:var(--edge);transform-origin:left;animation:ndTicker 1.45s .12s linear both}
+.ndPlate:after{left:.24em;bottom:.46em;width:.22em;height:1.75em;background:#ff3757;box-shadow:.4em 0 0 #ff3757;transform:skewX(-16deg)}
+.ndSeal{width:3.35em;flex-shrink:0;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--edge) 36%,transparent));animation:ndMark .31s ease-out both}
+.ndTaken{flex:1;min-width:0;animation:ndName .21s .045s ease-out both}
+.ndTaken span,.ndAward i{display:block;text-transform:uppercase;letter-spacing:.11em;font:500 .72em/1.32 var(--mono);white-space:nowrap}
+#nd-pvp .ndTaken b{font:900 1.82em/1 var(--cond);letter-spacing:.025em;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:.09em}
+.ndAward{text-align:right;animation:ndMark .25s .13s ease-out both}
+#nd-pvp .ndAward strong{font:900 1.6em/1 var(--cond);white-space:nowrap}
+.ndAward strong i{display:inline;font-size:.51em}
+.ndAward svg{display:block;height:1.3em;margin:.2em 0 0 auto;color:#eef3ff}
+.ndSheen{position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#c7ffff40,transparent 62%);animation:ndSheen .48s ease-out both}
+@keyframes ndPlateIn{0%{opacity:0;transform:translate(-50%,15px) scale(.88)}8%{opacity:1;transform:translate(-50%,0) scale(1.03)}15%,83%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-9px)}}
+@keyframes ndName{from{opacity:0;transform:translateX(-18px)}}
+@keyframes ndMark{0%{opacity:0;transform:scale(1.65)}65%{opacity:1;transform:scale(.94)}}
+@keyframes ndTicker{to{transform:scaleX(0)}}
+@keyframes ndSheen{from{transform:translateX(-85%)}to{transform:translateX(85%)}}
+@media(max-width:760px){.ndElimination{bottom:22vh;width:min(79vw,22em)}}
+@media(prefers-reduced-motion:reduce){.ndElimination{animation:ndElimQuiet 1.8s both}.ndElimination *,.ndPlate:before{animation:none}.ndSheen{display:none}}
+@keyframes ndElimQuiet{0%,85%{opacity:1}100%{opacity:0}}
