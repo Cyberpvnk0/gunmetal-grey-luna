@@ -135,6 +135,8 @@ export function applyCardEffectsOnHit(g,h,p,power,yaw,isCrit=false,isMelee=false
   // Vulnerability mark
   if(c.vulnMark>0&&!isBladeWave){p.vulnUntil=g.time+4;p.vulnAmt=Math.max(p.vulnAmt||0,c.vulnMark)}
   if(p.vulnUntil>g.time)power*=1+(p.vulnAmt||0)*(isBladeWave?.5:1)
+  // Cryo-cored shells: chilled targets get an extra crit roll
+  if(c.cryoCrit>0&&!isCrit&&p.chilledUntil>g.time&&g.rand()<c.cryoCrit)power*=c.critMult||1.6
   // Execute / Boss / Elite / Distance / Unplated modifiers
   const d=distance(h,p)
   if(c.pointBlank>0&&d<5)power*=1+c.pointBlank
@@ -255,7 +257,10 @@ export function onClassKill(g,h,p){
   if(c.shieldLeech>0&&g.stats.role==='Mage')h.shield=Math.min(h.maxShield||0,(h.shield||0)+c.shieldLeech)
   if(c.killHaste>0)h.haste=Math.max(h.haste||0,g.time+2.5)
   if(c.killRate>0)h.rateBoostUntil=g.time+2.5
-  if(c.killArmor>0&&g.kills%5===0)g.armor=Math.min(65,(g.armor||0)+c.killArmor)
+  if(c.killArmor>0&&g.kills%5===0){
+    g.armor=Math.min(65,(g.armor||0)+c.killArmor)
+    if(c.focusShield>0)h.aegisUntil=g.time+1.2
+  }
   if(c.focusKillExtend>0&&h.boost){
     const state=h===g.hero?g:h
     state.focus=Math.min(1,(state.focus||0)+c.focusKillExtend*.18)

@@ -46,8 +46,8 @@ const GUNNER=[
   c('Gunner','g_shock_rounds','Arc-Tipped Rounds','Shots shock targets for 2.5s; shocked foes take +14% damage.','chain','uncommon',3,{shockChance:.35,shockVuln:.14}),
   c('Gunner','g_acid_rounds','Corrosive Shells','Hits melt 18% of remaining enemy armor plating and apply acid DoT.','zone','uncommon',3,{armorShred:.35,acidChance:.35}),
   c('Gunner','g_void_rounds','Null-Matter Slugs','Hits pull light targets slightly inward and deal +14% damage vs elites.','nova','uncommon',3,{eliteDmg:.14,voidPull:.25}),
-  c('Gunner','g_last_nova','Final Round Detonation','The last bullet in your magazine explodes in a 2.8m shockwave (90% dmg).','blast','uncommon',2,{lastShotNova:.90}),
-  c('Gunner','g_reload_wave','Vent-Heat Reload','Completing a reload emits a 3.2m concussive pulse that staggers foes.','wave','uncommon',2,{reloadNova:45}),
+  c('Gunner','g_last_nova','Final Round Detonation','The last bullet in your magazine explodes in a 2.8m shockwave (90% dmg). +10 max HP.','blast','uncommon',2,{lastShotNova:.90,maxHp:10}),
+  c('Gunner','g_reload_wave','Vent-Heat Reload','Completing a reload emits a 3.2m concussive pulse that staggers foes. +4% damage reduction.','wave','uncommon',2,{reloadNova:45,armor:.04}),
   c('Gunner','g_focus_crit','Bullet-Time Deadeye','+25% critical chance and +35% crit damage while in Focus.','focus','uncommon',3,{focusCrit:.25,focusCritMult:.35}),
   c('Gunner','g_focus_rate','Hyper-Cycle Focus','+28% fire rate while Focus is active.','focus','uncommon',3,{focusRate:.28}),
   c('Gunner','g_crit_refund','Precision Recycling','Critical hits have a 45% chance to refund 1 round straight to the mag.','mag','uncommon',2,{critRefund:.45}),
@@ -83,13 +83,13 @@ const GUNNER=[
   c('Gunner','g_overload_arc','Overload Cascade','Hitting a shocked enemy chains an extra lightning arc to 2 foes.','chain','rare',2,{overloadArc:2}),
   c('Gunner','g_crit_shock','Critical Shockwave','Critical shots unleash a 2.6m kinetic shockwave for 55% hit damage.','nova','rare',2,{critNova:.55}),
   c('Gunner','g_focus_nova','Time-Lock Detonation','Activating Focus freezes nearby foes for 1.5s and boosts dmg +22%.','focus','rare',2,{focusStunPulse:1.5,focusDamage:.22}),
-  c('Gunner','g_focus_kill','Chrono Extension','Firearm kills during Focus extend Focus by 0.6s and restore 15% mag.','focus','rare',2,{focusKillExtend:.6,focusKillMag:.15}),
+  c('Gunner','g_focus_kill','Chrono Extension','Firearm kills during Focus extend Focus by 0.6s and restore 15% mag. +8 max HP.','focus','rare',2,{focusKillExtend:.6,focusKillMag:.15,maxHp:8}),
   c('Gunner','g_rail_charge','Rail-Capacitor','Not firing for 0.8s charges your next shot for +85% dmg and +3 pierce.','energy','rare',2,{railCharge:.85}),
   c('Gunner','g_ricochet_crit','Bank-Shot Assassin','Ricocheted bullets gain +45% damage and guaranteed critical hits.','chain','rare',2,{ricochetBonus:.45},'g_ricochet_lead'),
   c('Gunner','g_launcher_napalm','Napalm Warheads','Launcher explosions leave huge burning pools for 4.5s.','zone','rare',2,{burnZone:2,blastScale:.18},'launcher'),
   c('Gunner','g_shotgun_slug','Dragonbreath Slugs','Shotgun pellets ignite targets and pierce +2 enemies.','blast','rare',2,{burnChance:.6,pierceCount:2},'shotgun'),
   c('Gunner','g_reload_over','Overclocked Reload','Reloading grants +35% fire rate and +20% crit chance for 3s.','reload','rare',2,{reloadHaste:.35}),
-  c('Gunner','g_tactical_aegis','Ballistic Aegis','Every 8 firearm kills restores 10 armor and grants 1.2s damage shield.','armor','rare',2,{killArmor:8,focusShield:10}),
+  c('Gunner','g_tactical_aegis','Ballistic Aegis','Every 5 firearm kills restores 8 armor and grants a 1.2s 50% damage reduction.','armor','rare',2,{killArmor:8,focusShield:10}),
 
   // --- EPIC (15): Major build transformations ---
   c('Gunner','g_volley_fan','Fan-Fire Volley','Fire +2 extra projectiles in a wide fan; +15% projectile speed.','split','epic',2,{extraProj:2,projSpeed:.15}),
@@ -109,20 +109,20 @@ const GUNNER=[
   c('Gunner','g_juggernaut_rig','Exo-Ballistic Rig','+35 max HP, +12% armor reduction, and +25% damage while above 50% armor.','armor','epic',1,{maxHp:35,armor:.12,dmg:.18}),
 
   // --- LEGENDARY (8): Build-defining Gunner engines ---
-  c('Gunner','g_leg_bullethell','Lead Tempest','+3 projectiles per shot, +1 pierce, and +1 wall ricochet.','split','legendary',1,{extraProj:3,pierceCount:1,ricochetCount:1}),
-  c('Gunner','g_leg_timegod','Chrono Sovereign','Focus lasts 60% longer, grants guaranteed crits, and reloads automatically.','focus','legendary',1,{focus:.60,focusCrit:1.0,focusAutoReload:1.0}),
-  c('Gunner','g_leg_gauss','Hyper-Gauss Core','Every 3rd shot fires a massive piercing rail-beam dealing 220% damage + shockwave.','energy','legendary',1,{railCharge:1.2,pierceCount:3,critNova:.8}),
-  c('Gunner','g_leg_artillery','Walking Barrage','Every 3rd shot launches 2 homing micro-missiles that leave burning zones.','blast','legendary',1,{microMissile:3,burnZone:2,explosiveChance:.35,explosiveDmg:.70}),
-  c('Gunner','g_leg_plague','Meltdown Arsenal','Hits apply Bleed, Acid, and Shock simultaneously; kills explode in caustic pools.','zone','legendary',1,{bleedChance:.6,acidChance:.6,shockChance:.6,acidZone:1,bleedPop:1.6}),
-  c('Gunner','g_leg_ricochet','Pinball Executioner','Bullets bounce 4 times off walls, split once, and gain +35% damage per bounce.','chain','legendary',1,{ricochetCount:4,splitCount:1,ricochetBonus:.35}),
-  c('Gunner','g_leg_trigger','Infinite Magazine','65% chance not to consume ammo; reloading unleashes a massive 140-dmg shockwave.','mag','legendary',1,{clipRefund:.65,reloadNova:140}),
-  c('Gunner','g_leg_assassin','Zero-Point Deadeye','+30% crit chance, +90% crit damage, and crits chain to 2 nearby targets.','crit','legendary',1,{crit:.30,critMult:.90,chainCount:2}),
+  c('Gunner','g_leg_bullethell','Lead Tempest','+3 projectiles per shot, +1 pierce, and +1 wall ricochet +30 max HP.','split','legendary',1,{extraProj:3,pierceCount:1,ricochetCount:1,maxHp:30}),
+  c('Gunner','g_leg_timegod','Chrono Sovereign','Focus lasts 60% longer, grants guaranteed crits, and reloads automatically +10% damage reduction.','focus','legendary',1,{focus:.60,focusCrit:1.0,focusAutoReload:1.0,armor:.10}),
+  c('Gunner','g_leg_gauss','Hyper-Gauss Core','Every 3rd shot fires a massive piercing rail-beam dealing 220% damage + shockwave +20 max HP.','energy','legendary',1,{railCharge:1.2,pierceCount:3,critNova:.8,maxHp:20}),
+  c('Gunner','g_leg_artillery','Walking Barrage','Every 3rd shot launches 2 homing micro-missiles that leave burning zones +6% damage reduction.','blast','legendary',1,{microMissile:3,burnZone:2,explosiveChance:.35,explosiveDmg:.70,armor:.06}),
+  c('Gunner','g_leg_plague','Meltdown Arsenal','Hits apply Bleed, Acid, and Shock simultaneously; kills explode in caustic pools Critical kills restore 4 HP.','zone','legendary',1,{bleedChance:.6,acidChance:.6,shockChance:.6,acidZone:1,bleedPop:1.6,critKillHeal:4}),
+  c('Gunner','g_leg_ricochet','Pinball Executioner','Bullets bounce 4 times off walls, split once, and gain +35% damage per bounce +25 max HP.','chain','legendary',1,{ricochetCount:4,splitCount:1,ricochetBonus:.35,maxHp:25}),
+  c('Gunner','g_leg_trigger','Infinite Magazine','65% chance not to consume ammo; reloading unleashes a massive 140-dmg shockwave +8% damage reduction.','mag','legendary',1,{clipRefund:.65,reloadNova:140,armor:.08}),
+  c('Gunner','g_leg_assassin','Zero-Point Deadeye','+30% crit chance, +90% crit damage, and crits chain to 2 nearby targets Critical kills restore 6 HP.','crit','legendary',1,{crit:.30,critMult:.90,chainCount:2,critKillHeal:6}),
 
   // --- MYTHIC (4): Capstone Gunner ascensions ---
-  c('Gunner','g_myt_apocalypse','Armageddon Ordinance','All bullets become explosive, split into 2, pierce 2, and trigger thermal shocks.','blast','mythic',1,{explosiveChance:.85,explosiveRadius:3.0,explosiveDmg:.85,splitCount:2,pierceCount:2,thermalShock:1.0}),
-  c('Gunner','g_myt_singularity','Event-Loop Barrage','55% echo shot chance, +2 extra projectiles, and crits spawn Void Singularities.','nova','mythic',1,{echoCast:.55,extraProj:2,voidZone:2,critNova:.9}),
-  c('Gunner','g_myt_chronos','Timeless Gunslinger','Double Focus recovery, +50% Focus fire rate, +1s Focus on kill, and bullets home in.','focus','mythic',1,{focusRegen:1.0,focusRate:.50,focusKillExtend:1.0,homingStrength:5.0}),
-  c('Gunner','g_myt_omega','Omega Ballistics','+45% weapon damage, +25% fire rate, +25% crit chance, and every kill triggers shrapnel + chain.','damage','mythic',1,{dmg:.45,rate:.25,crit:.25,shrapnelKill:6,chainCount:3})
+  c('Gunner','g_myt_apocalypse','Armageddon Ordinance','All bullets become explosive, split into 2, pierce 2, and trigger thermal shocks +10% damage reduction.','blast','mythic',1,{explosiveChance:.85,explosiveRadius:3.0,explosiveDmg:.85,splitCount:2,pierceCount:2,thermalShock:1.0,armor:.10}),
+  c('Gunner','g_myt_singularity','Event-Loop Barrage','55% echo shot chance, +2 extra projectiles, and crits spawn Void Singularities +40 max HP.','nova','mythic',1,{echoCast:.55,extraProj:2,voidZone:2,critNova:.9,maxHp:40}),
+  c('Gunner','g_myt_chronos','Timeless Gunslinger','Double Focus recovery, +50% Focus fire rate, +1s Focus on kill, and bullets home in +8% damage reduction.','focus','mythic',1,{focusRegen:1.0,focusRate:.50,focusKillExtend:1.0,homingStrength:5.0,armor:.08}),
+  c('Gunner','g_myt_omega','Omega Ballistics','+30% weapon damage, +25% fire rate, +25% crit chance, and every kill triggers shrapnel + chain, +40 max HP.','damage','mythic',1,{dmg:.30,rate:.25,crit:.25,shrapnelKill:6,chainCount:3,maxHp:40})
 ]
 
 const MAGE=[
@@ -228,20 +228,20 @@ const MAGE=[
   c('Mage','m_epic_tempest','Stormcaller Array','Spell kills erupt into 5 crackling arc bolts seeking nearby threats.','chain','epic',1,{shrapnelKill:5,overloadArc:3,shockZone:1}),
 
   // --- LEGENDARY (8): Build-defining Mage engines ---
-  c('Mage','m_leg_archmage','Arch-Capacitor Engine','+100 max Energy; gain +1% spell power for every 2 current Energy.','energy','legendary',1,{maxEnergy:100,archmageScale:.005,energyRegen:.30}),
-  c('Mage','m_leg_nova','Supernova Conduit','Force Blast gains +2 charges, +50% radius, +60% damage, and leaves burning + void zones.','blast','legendary',1,{forceCharges:2,forceRadius:.50,forceDmgBonus:.60,burnZone:1,voidZone:1}),
-  c('Mage','m_leg_hydra','Hydra Constellation','+3 spell projectiles, +2 splits, +2 chains, and smooth homing guidance.','split','legendary',1,{extraProj:3,splitCount:2,chainCount:2,homingStrength:4.2}),
-  c('Mage','m_leg_chrono','Perpetual Echo','65% Spell Echo chance, +35% cast speed, and kills restore 25 Energy.','wave','legendary',1,{echoCast:.65,rate:.35,killEnergy:25}),
-  c('Mage','m_leg_elemental','Cataclysmic Trinity','Every cast triggers Fire, Frost, and Shock pools with +150% Thermal Shock blasts.','zone','legendary',1,{burnZone:1,frostZone:1,shockZone:1,thermalShock:1.5,burnChance:.6,cryoChance:.6,shockChance:.6}),
+  c('Mage','m_leg_archmage','Arch-Capacitor Engine','+100 max Energy; gain +1% spell power for every 2 current Energy +20 max HP.','energy','legendary',1,{maxEnergy:100,archmageScale:.005,energyRegen:.30,maxHp:20}),
+  c('Mage','m_leg_nova','Supernova Conduit','Force Blast gains +2 charges, +50% radius, +60% damage, and leaves burning + void zones +20 max HP.','blast','legendary',1,{forceCharges:2,forceRadius:.50,forceDmgBonus:.60,burnZone:1,voidZone:1,maxHp:20}),
+  c('Mage','m_leg_hydra','Hydra Constellation','+3 spell projectiles, +2 splits, +2 chains, and smooth homing guidance +30 max Shield.','split','legendary',1,{extraProj:3,splitCount:2,chainCount:2,homingStrength:4.2,shieldMax:30}),
+  c('Mage','m_leg_chrono','Perpetual Echo','65% Spell Echo chance, +35% cast speed, and kills restore 25 Energy Kills restore 8 Shield.','wave','legendary',1,{echoCast:.65,rate:.35,killEnergy:25,shieldLeech:8}),
+  c('Mage','m_leg_elemental','Cataclysmic Trinity','Every cast triggers Fire, Frost, and Shock pools with +150% Thermal Shock blasts +40 max Shield.','zone','legendary',1,{burnZone:1,frostZone:1,shockZone:1,thermalShock:1.5,burnChance:.6,cryoChance:.6,shockChance:.6,shieldMax:40}),
   c('Mage','m_leg_immortal','Aegis Singularity','+80 max Shield, kills restore +12 Shield, and shield break casts free Force Blast.','armor','legendary',1,{shieldMax:80,shieldLeech:12,shieldNova:180}),
-  c('Mage','m_leg_orbital','Skyfall Grid','+4 auto-targets, every 3rd cast launches 2 seeking arcane missiles, +30% AoE.','nova','legendary',1,{extraTargets:4,microMissile:3,castArea:.30}),
-  c('Mage','m_leg_overload','Zero-Point Beam','+35% crit chance, +100% crit damage, and spell crits detonate in 3.6m novas.','crit','legendary',1,{crit:.35,critMult:1.0,critNova:1.0}),
+  c('Mage','m_leg_orbital','Skyfall Grid','+4 auto-targets, every 3rd cast launches 2 seeking arcane missiles, +30% AoE +50% Shield regen.','nova','legendary',1,{extraTargets:4,microMissile:3,castArea:.30,shieldRegen:.5}),
+  c('Mage','m_leg_overload','Zero-Point Beam','+35% crit chance, +100% crit damage, and spell crits detonate in 3.6m novas +20 max HP.','crit','legendary',1,{crit:.35,critMult:1.0,critNova:1.0,maxHp:20}),
 
   // --- MYTHIC (4): Capstone Mage ascensions ---
-  c('Mage','m_myt_infinity','Infinite Reactor','Zero cast delay, +100% Energy regen, -40% cast cost, and +45% spell power.','energy','mythic',1,{energyDelayScale:-.9,energyRegen:1.0,energyCostScale:-.40,dmg:.45}),
-  c('Mage','m_myt_cosmic','Cosmic Cascade','Spells fire +3 projectiles, pierce 3, chain 3, split into 2, and echo 50%.','split','mythic',1,{extraProj:3,pierceCount:3,chainCount:3,splitCount:2,echoCast:.50}),
-  c('Mage','m_myt_forcegod','Force Sovereign','Force Blast deals +120% damage, +60% radius, +2 charges, 40% faster cooldown, and resets on multi-kill.','blast','mythic',1,{forceDmgBonus:1.2,forceRadius:.60,forceCharges:2,forceCdScale:-.40,forceKillReset:1,forceExtraWaves:2}),
-  c('Mage','m_myt_rift','Rift Sovereign','All elemental zones active, +40% AoE, +30% cast speed, and crits spawn singularities.','nova','mythic',1,{voidZone:2,burnZone:1,frostZone:1,shockZone:1,castArea:.40,rate:.30,critNova:1.1})
+  c('Mage','m_myt_infinity','Infinite Reactor','Zero cast delay, +100% Energy regen, -40% cast cost, and +30% spell power, +50 max Shield.','energy','mythic',1,{energyDelayScale:-.9,energyRegen:1.0,energyCostScale:-.40,dmg:.30,shieldMax:50}),
+  c('Mage','m_myt_cosmic','Cosmic Cascade','Spells fire +3 projectiles, pierce 3, chain 3, split into 2, and echo 50% +30 max HP.','split','mythic',1,{extraProj:3,pierceCount:3,chainCount:3,splitCount:2,echoCast:.50,maxHp:30}),
+  c('Mage','m_myt_forcegod','Force Sovereign','Force Blast deals +80% damage, +60% radius, +2 charges, 40% faster cooldown, and resets on multi-kill, +40 max Shield.','blast','mythic',1,{forceDmgBonus:.8,forceRadius:.60,forceCharges:2,forceCdScale:-.40,forceKillReset:1,forceExtraWaves:2,shieldMax:40}),
+  c('Mage','m_myt_rift','Rift Sovereign','All elemental zones active, +40% AoE, +30% cast speed, and crits spawn singularities +50% Shield regen.','nova','mythic',1,{voidZone:2,burnZone:1,frostZone:1,shockZone:1,castArea:.40,rate:.30,critNova:1.1,shieldRegen:.5})
 ]
 
 const WEAVER=[
@@ -347,20 +347,20 @@ const WEAVER=[
   c('Weaver','w_epic_immortal','Blood-Weave Exo','+40 max HP, +8% melee lifesteal, and +12% flat damage reduction.','heart','epic',1,{maxHp:40,meleeLifesteal:.08,armor:.12}),
 
   // --- LEGENDARY (8): Build-defining Weaver engines ---
-  c('Weaver','w_leg_cyclone','Eye of the Hurricane','Stage 4 Cyclone spins 5 times, pulls foes in, and releases radial blade waves when Projected Blade Wave is unlocked.','cyclone','legendary',1,{cycloneSpins:3,cycloneRadius:.45,cyclonePull:1,finisherWave:2},'dual'),
-  c('Weaver','w_leg_dash','Phantom Blinkmaster','Slashing Dash gains +2 charges, +60% damage, +50% distance, +45% width, and resets on kill.','slide','legendary',1,{dashCharges:2,dashDmgBonus:.60,dashDist:.50,dashWidth:.45,dashResetOnKill:1}),
-  c('Weaver','w_leg_waves','Sword-Saint Projections','+3 Projected Blade Wave tiers, +1 wave pierce, and +1 wall bounce (bounded by endgame caps).','wave','legendary',1,{bladeWaveLevel:3,pierceCount:1,ricochetCount:1},'w_blade_wave'),
+  c('Weaver','w_leg_cyclone','Eye of the Hurricane','Stage 4 Cyclone spins 5 times, pulls foes in, and releases radial blade waves when Projected Blade Wave is unlocked, +30 max HP.','cyclone','legendary',1,{cycloneSpins:3,cycloneRadius:.45,cyclonePull:1,finisherWave:2,maxHp:30},'dual'),
+  c('Weaver','w_leg_dash','Phantom Blinkmaster','Slashing Dash gains +2 charges, +60% damage, +50% distance, +45% width, and resets on kill +8% damage reduction.','slide','legendary',1,{dashCharges:2,dashDmgBonus:.60,dashDist:.50,dashWidth:.45,dashResetOnKill:1,armor:.08}),
+  c('Weaver','w_leg_waves','Sword-Saint Projections','+3 Projected Blade Wave tiers, +1 wave pierce, and +1 wall bounce (bounded by endgame caps) +25 max HP.','wave','legendary',1,{bladeWaveLevel:3,pierceCount:1,ricochetCount:1,maxHp:25},'w_blade_wave'),
   c('Weaver','w_leg_bloodgod','Lord of Hemorrhage','Guaranteed Bleed on every strike, +80% Bleed power, 220% Hemorrhage pops, and +8% lifesteal.','bleed','legendary',1,{bleedChance:1.0,bleedPower:.80,bleedPop:2.2,meleeLifesteal:.08}),
-  c('Weaver','w_leg_shadow','Mirror-Twin Weaver','75% Afterimage repeat strike, +30% attack speed, and crits spawn phantom slashes + novas.','dodge','legendary',1,{afterimageStrike:.75,tempo:.30,critPhantomSlash:.90,critNova:.80}),
-  c('Weaver','w_leg_storm','Tempest Ronin','Hits chain 4 lightning arcs, trigger Thermal Shocks, and leave Shock & Fire wakes.','chain','legendary',1,{chainCount:4,burnZone:1,shockZone:1,thermalShock:1.4,shockChance:.75,burnChance:.75}),
-  c('Weaver','w_leg_crit','Zero-Gap Assassin','+35% crit chance, +110% crit damage, +0.45m reach, and guaranteed crit after dash/slide.','crit','legendary',1,{crit:.35,critMult:1.1,reachBonus:.45,riposteCrit:1.0}),
-  c('Weaver','w_leg_quake','Cataclysm Blade','Every melee hit triggers a 3.4m seismic shockwave + Void Pull and ignores 60% armor.','blast','legendary',1,{meleeShockwave:1.25,voidZone:1,armorIgnore:.60}),
+  c('Weaver','w_leg_shadow','Mirror-Twin Weaver','75% Afterimage repeat strike, +30% attack speed, and crits spawn phantom slashes + novas +4% melee lifesteal.','dodge','legendary',1,{afterimageStrike:.75,tempo:.30,critPhantomSlash:.90,critNova:.80,meleeLifesteal:.04}),
+  c('Weaver','w_leg_storm','Tempest Ronin','Hits chain 4 lightning arcs, trigger Thermal Shocks, and leave Shock & Fire wakes +25 max HP.','chain','legendary',1,{chainCount:4,burnZone:1,shockZone:1,thermalShock:1.4,shockChance:.75,burnChance:.75,maxHp:25}),
+  c('Weaver','w_leg_crit','Zero-Gap Assassin','+35% crit chance, +110% crit damage, +0.45m reach, and guaranteed crit after dash/slide +8% damage reduction.','crit','legendary',1,{crit:.35,critMult:1.1,reachBonus:.45,riposteCrit:1.0,armor:.08}),
+  c('Weaver','w_leg_quake','Cataclysm Blade','Every melee hit triggers a 3.4m seismic shockwave + Void Pull and ignores 60% armor +30 max HP.','blast','legendary',1,{meleeShockwave:1.25,voidZone:1,armorIgnore:.60,maxHp:30}),
 
   // --- MYTHIC (4): Capstone Weaver ascensions ---
-  c('Weaver','w_myt_eclipse','Eclipse Sovereign','+45% melee damage, +35% melee speed, +0.55m reach, +2 Cyclone spins, and +8% Projected Blade Wave scaling.','blade','mythic',1,{edge:.45,tempo:.35,reachBonus:.55,cycloneSpins:2,bladeWaveBonus:.08}),
-  c('Weaver','w_myt_flash','Flash-Step God','Slashing Dash deals +120% damage, +2 charges, 40% faster cooldown, resets on kill, and leaves elemental wakes.','slide','mythic',1,{dashDmgBonus:1.2,dashCharges:2,dashCdScale:-.40,dashResetOnKill:1,dashExtraTargets:4,dashTrailZone:1,burnZone:1,frostZone:1}),
-  c('Weaver','w_myt_hemorrhage','Scarlet Singularity','Every hit inflicts Bleed + Void Pull, Hemorrhage pops for 260% dmg, and crits spawn phantom slashes + novas.','bleed','mythic',1,{bleedChance:1.0,bleedPower:1.0,bleedPop:2.6,voidZone:2,critPhantomSlash:1.0,critNova:1.1}),
-  c('Weaver','w_myt_astral','Astral Blademaster','80% Afterimage twin-strike, +35% crit, +4 chains, and all elemental ground wakes active.','nova','mythic',1,{afterimageStrike:.80,crit:.35,chainCount:4,burnZone:1,frostZone:1,shockZone:1,thermalShock:1.6})
+  c('Weaver','w_myt_eclipse','Eclipse Sovereign','+45% melee damage, +35% melee speed, +0.55m reach, +2 Cyclone spins, and +8% Projected Blade Wave scaling +40 max HP.','blade','mythic',1,{edge:.45,tempo:.35,reachBonus:.55,cycloneSpins:2,bladeWaveBonus:.08,maxHp:40}),
+  c('Weaver','w_myt_flash','Flash-Step God','Slashing Dash deals +80% damage, +2 charges, 40% faster cooldown, resets on kill, and leaves elemental wakes, +30 max HP.','slide','mythic',1,{dashDmgBonus:.8,dashCharges:2,dashCdScale:-.40,dashResetOnKill:1,dashExtraTargets:4,dashTrailZone:1,burnZone:1,frostZone:1,maxHp:30}),
+  c('Weaver','w_myt_hemorrhage','Scarlet Singularity','Every hit inflicts Bleed + Void Pull, Hemorrhage pops for 200% dmg, and crits spawn phantom slashes + novas, +5% melee lifesteal.','bleed','mythic',1,{bleedChance:1.0,bleedPower:1.0,bleedPop:2.0,voidZone:2,critPhantomSlash:1.0,critNova:1.1,meleeLifesteal:.05}),
+  c('Weaver','w_myt_astral','Astral Blademaster','80% Afterimage twin-strike, +35% crit, +4 chains, and all elemental ground wakes active +10% damage reduction.','nova','mythic',1,{afterimageStrike:.80,crit:.35,chainCount:4,burnZone:1,frostZone:1,shockZone:1,thermalShock:1.6,armor:.10})
 ]
 
 const ALL=[...GUNNER,...MAGE,...WEAVER]

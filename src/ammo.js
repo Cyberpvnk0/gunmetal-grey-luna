@@ -13,4 +13,4 @@ export const ammoTint=family=>marks[family][1]
 export const ammoName=family=>pools[family][0]
 export const ammoMax=family=>pools[family][1]
 export const ammoPack=family=>pools[family][2]
-export const newReserve=()=>pools.map(([,limit])=>Math.round(limit*.65))
+export const newReserve=(bonus=0)=>pools.map(([,limit])=>Math.round(limit*.65*(1+bonus)))

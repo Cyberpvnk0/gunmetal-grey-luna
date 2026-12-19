@@ -178,7 +178,7 @@ export class Game{
     if(this.run){
       this.foes.forEach((p,i)=>p.variant=map.foes[i].variant)
       armEnemies(this.run,this.foes,this.difficulty)
-      this.reserve=newReserve()
+      this.reserve=newReserve(this.stats?.c?.reserveBonus||0)
       this.cash=record.cash;this.xp=record.xp;this.stims=record.stims;this.armor=record.armor
     }
     this.hazards=[]
@@ -307,6 +307,7 @@ export class Game{
         if(!p.shield&&this.stats?.c?.shieldNova>0)pulse(this,p,p,4.6,this.stats.c.shieldNova/(this.stats.damage||1),.9)
         if(dmg<=0)return
       }
+      if(p.aegisUntil>this.time)dmg*=.5
       if(this.armor>0){
         const absorbed=Math.min(this.armor,Math.floor(dmg/2))
         this.armor-=absorbed;dmg-=absorbed
