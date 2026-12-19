@@ -160,13 +160,29 @@
 @media(max-height:700px){#screen.ascent:not(.title){padding-block:2.5vh}.ascentBody .ops button{padding:.5em}.ascentBody h2{font-size:3.2em}.ascentBody.wizard{padding:1em 1.25em}}
 @media(max-width:1040px){.ascentBody.wizard,.ascentBody.charStage{width:min(88vw,860px)}.classDeck{grid-template-columns:1fr}}
 @media(max-width:720px){.charGrid,.diffRow{grid-template-columns:1fr}.ascentBody{width:92vw}}
-/* Start New Run hub: primary deploy action plus archive cards. */
-.ascentBody.hub{display:grid;gap:1.1em;align-content:start}
-.ascentBody .hubStart{width:100%;padding:.8em 1em;font-size:1.6em}
-.ascentBody button.hubSecondary{width:100%;padding:.6em 1em;border:1px solid #354560;background:#0d1528d8;color:#fff;font:italic 800 1.1em/1 var(--cond);text-transform:uppercase;letter-spacing:.02em}
-.ascentBody button.hubSecondary:hover,.ascentBody button.hubSecondary:focus-visible{border-color:#66ebe1}
-.hubCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.7em}
-.ascentBody button.hubCard{display:grid;gap:.45em;text-align:left;padding:1em 1.1em;border:1px solid #354560;background:#0d1528d8;text-transform:none;letter-spacing:0}
-.ascentBody button.hubCard b{font:italic 800 1.3em/1 var(--cond);color:#fff;letter-spacing:.02em}
-.ascentBody button.hubCard small{display:block;font:500 .9em/1.35 var(--mono);color:#aeb3c6;text-transform:none;letter-spacing:.02em}
-.ascentBody button.hubCard:hover,.ascentBody button.hubCard:focus-visible{border-color:#66ebe1}
+/* Play hub: full-bleed command screen. Hero on the left, card deck across the bottom. */
+#screen.ascent:not(.title):has(.ascentBody.hub){display:block;padding:0;overflow-y:auto}
+.ascentBody.hub{width:100%;max-width:none;min-height:100%;box-sizing:border-box;margin:0;padding:clamp(18px,3.8vh,44px) clamp(24px,4.4vw,80px);display:flex;flex-direction:column;gap:clamp(18px,4vh,48px);font-size:clamp(12px,1.7vh,18px)}
+.ascentBody.hub .hubMain{margin:auto 0;max-width:min(58vw,760px);display:grid;gap:.85em;justify-items:start}
+.ascentBody.hub .hubKicker{font:600 .78em var(--mono);letter-spacing:.2em;color:#66ebe1}
+.ascentBody.hub h2{font:italic 900 clamp(64px,13vh,128px)/.86 var(--cond);letter-spacing:-.035em;margin:0 0 .04em}
+.ascentBody.hub .rank{margin:0}
+.hubActions{display:flex;flex-wrap:wrap;align-items:center;gap:.7em;margin-top:.5em}
+.ascentBody button.hubStart{font:italic 900 1.2em/1 var(--cond);letter-spacing:.03em;padding:.85em 2.1em}
+.ascentBody button.hubSecondary{padding:.85em 1.5em;border:1px solid #3d5073;background:#0d1528cc;color:#fff;font:italic 800 1.05em/1 var(--cond);text-transform:uppercase;letter-spacing:.03em;transition:border-color .2s,background .2s,transform .2s}
+.ascentBody button.hubSecondary:is(:hover,:focus-visible){border-color:#66ebe1;background:#0f2034e6;transform:translateY(-2px);outline:none}
+.ascentBody button.hubSecondary:active{transform:translateY(0) scale(.98)}
+.hubCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
+.ascentBody button.hubCard{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;gap:.5em;min-height:clamp(150px,25vh,230px);text-align:left;padding:1.15em 1.25em 1em;border:1px solid rgba(var(--rgb),.34);border-top:3px solid var(--accent);background:radial-gradient(ellipse 100% 55% at 50% 0%,rgba(var(--rgb),.16),transparent 70%),linear-gradient(180deg,#0f172bee,#080d1bf2);text-transform:none;letter-spacing:0;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,background .2s ease}
+.ascentBody button.hubCard:is(:hover,:focus-visible){border-color:var(--accent);background:radial-gradient(ellipse 100% 60% at 50% 0%,rgba(var(--rgb),.26),transparent 72%),linear-gradient(180deg,#13213bf2,#0a1224f5);box-shadow:0 12px 34px rgba(var(--rgb),.2),inset 0 0 28px rgba(var(--rgb),.08);transform:translateY(-4px);outline:none}
+.ascentBody button.hubCard:active{transform:translateY(-1px) scale(.985);transition-duration:.08s;box-shadow:0 4px 14px rgba(var(--rgb),.2)}
+.ascentBody button.hubCard:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.1) 50%,transparent 70%);transform:translateX(-100%);transition:transform .7s ease}
+.ascentBody button.hubCard:is(:hover,:focus-visible):before{transform:translateX(100%)}
+.hubNo{font:600 .72em var(--mono);letter-spacing:.16em;color:var(--accent)}
+.ascentBody button.hubCard b{font:italic 900 clamp(20px,2.6vh,28px)/1 var(--cond);color:#fff;text-transform:uppercase;letter-spacing:-.01em}
+.ascentBody button.hubCard small{display:block;font:500 .82em/1.4 Barlow,sans-serif;color:#c3cde0;text-transform:none;letter-spacing:0}
+.hubGo{margin-top:auto;padding:.55em .7em;text-align:center;font:700 .74em var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--accent);border:1px solid rgba(var(--rgb),.42);background:rgba(var(--rgb),.1);transition:background .2s,color .2s}
+.ascentBody button.hubCard:is(:hover,:focus-visible) .hubGo{background:var(--accent);color:#060c18}
+@media(max-width:1000px){.hubCards{grid-template-columns:repeat(2,minmax(0,1fr))}.ascentBody.hub .hubMain{max-width:none}}
+@media(max-width:560px){.hubCards{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.ascentBody button.hubCard,.ascentBody button.hubCard:before,.hubGo{transition:none!important}}

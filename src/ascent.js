@@ -227,13 +227,17 @@ export function ascent({screen,game,show,save,enterRun,co,mode}){
    }
 
    if(tab==='Hub'){
-     const cards=[['arsenal','Arsenal','Loadouts, gear and mods'],['asc-tab-Rankings','Rankings','Global floor leaderboard'],['asc-tab-Contracts','Contracts','Daily and weekly challenges'],['asc-tab-Profile','Profile','Callsign, milestones and keys']]
-       .map(([act,name,desc])=>`<button class="hubCard" data-act="${act}"><b>${name}</b><small>${desc}</small></button>`).join('')
-     screen.innerHTML=`<section class="ascentBody wide hub">
+     const cards=[['arsenal','Arsenal','Loadouts, gear and mods','01','--accent:#66ebe1;--rgb:102,235,225'],['asc-tab-Rankings','Rankings','Global floor leaderboard','02','--accent:#ffbe5c;--rgb:255,190,92'],['asc-tab-Contracts','Contracts','Daily and weekly challenges','03','--accent:#ff3a52;--rgb:255,58,82'],['asc-tab-Profile','Profile','Callsign, milestones and keys','04','--accent:#a48cff;--rgb:164,140,255']]
+       .map(([act,name,desc,no,style])=>`<button class="hubCard" data-act="${act}" style="${style}"><span class="hubNo">${no}</span><b>${name}</b><small>${desc}</small><span class="hubGo">Open →</span></button>`).join('')
+     const actions=save.run?`<button class="beginCta hubStart" data-act="asc-resume">Continue Run · Floor ${save.run.floor} →</button><button class="hubSecondary" data-act="asc-tab-Class">Start New Run</button>`:`<button class="beginCta hubStart" data-act="asc-tab-Class">Start New Run →</button>`
+     screen.innerHTML=`<section class="ascentBody hub">
        <header><small>The Ascent &nbsp; / &nbsp; ${p.xp} XP</small>${button('exit','Esc &nbsp; Title')}</header>
-       <h2>Play</h2>
-       ${rank}
-       ${save.run?`<button class="beginCta hubStart" data-act="asc-resume">Continue Run · Floor ${save.run.floor} →</button><button class="hubSecondary" data-act="asc-tab-Class">Start New Run</button>`:`<button class="beginCta hubStart" data-act="asc-tab-Class">Start New Run →</button>`}
+       <div class="hubMain">
+         <small class="hubKicker">Ascent Hub</small>
+         <h2>Play</h2>
+         ${rank}
+         <div class="hubActions">${actions}</div>
+       </div>
        <div class="hubCards">${cards}</div>
        <div role="status">${message}</div>
      </section>`
