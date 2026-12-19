@@ -38,8 +38,8 @@ The original Arcade route has 148 opponents in seven connected chapters. Each en
 - `node tools/game-input.mjs` checks the game surface, browser defaults for right clicks and drags, overlapping mouse buttons while sprinting, initial volume levels and saved volume changes. It also accepts a deployment URL.
 - `node tools/prologue.mjs --natural` watches the full opening through the turn at Spin Cycle. In development it also checks initial facing before mouse movement, the two pursuers and the door prompt.
 
-- `node tools/prologue.mjs` exercises the playable opening and the laundromat entrance. `node tools/endings.mjs` samples all four ending films in Chrome. The ending script tests cover all sixteen histories of the four major choices.
-- `node tools/ride-browser.mjs` checks the FDR Drive stage. `node tools/test-ride.mjs` checks its simulation. `node tools/test-campaign.mjs` also walks every alternate approach, including the optional jobs, and checks the relay reset.
+- `node tools/prologue.mjs` exercises the playable opening and the laundromat entrance.
+- `node tools/test-ride.mjs` checks the FDR Drive simulation. `node tools/test-campaign.mjs` also walks every alternate approach, including the optional jobs, and checks the relay reset.
 - `node tools/gun-game.mjs` uses a local authoritative room to move quickly through all 31 weapons. It checks the final katana stage with mouse input, elimination banners and the winning hit in Free For All. `tools/test-pvp-ladder.mjs` covers progression and match rules.
 - `node tools/locker-shop.mjs` opens the shop from the locker and with **B**. It checks rendered thumbnails, changes to the preview after dragging, affordability, purchase, manual equip and reload. It uses a prepared campaign in an isolated browser and accepts a deployed URL.
 - `node tools/locker-kit.mjs` and `node tools/mastery-browser.mjs` exercise three slots, attachments, coating unlocks, field controls, level-ups and reloads. The latter also accepts a hosted URL for controls and save checks.
