@@ -97,6 +97,8 @@ document.addEventListener('fullscreenchange',()=>syncFullscreen())
 const u={mx:0,my:0,x:0,z:0,ax:0,az:0,fire:false,focus:false}
 const input=createInputState()
 let intro=0,choosing=false
+// Draft cards ignore picks for one second after they are shown, so a click mid-fight can't land on an unseen card.
+let draftReadyAt=0
 let g,v,fx,figures,hud,mode='boot',back='title',deckReturn='play',last=0,finish=0,dirty=true,locked=false,devHold=false
 const sound=new Sound()
 const exclusive=()=>mode==='multiplayer'
@@ -183,6 +185,7 @@ function show(name){
  mode=name
  if(mode==='ascent')climb.draw()
  else page(mode,g,save,settings,back==='pause')
+ if(mode==='draft')draftReadyAt=performance.now()+1000
  if(mode==='draft'&&g.levelDraft){
    sound.levelUp()
    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -295,6 +298,7 @@ function action(a){
    openMultiplayer({v,fx,figures,sound,settings,exit:leave})
    return
  }
+ if((a.startsWith('buff-')||a.startsWith('swap-pick-'))&&performance.now()<draftReadyAt)return
  if(a.startsWith('buff-')){chooseUpgrade(Number(a.slice(5)));return}
  if(a==='draft-reroll'&&mode==='draft'&&!choosing){
    g.pendingSwapSlot=null
