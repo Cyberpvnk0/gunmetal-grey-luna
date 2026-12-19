@@ -160,3 +160,13 @@
 @media(max-height:700px){#screen.ascent:not(.title){padding-block:2.5vh}.ascentBody .ops button{padding:.5em}.ascentBody h2{font-size:3.2em}.ascentBody.wizard{padding:1em 1.25em}}
 @media(max-width:1040px){.ascentBody.wizard,.ascentBody.charStage{width:min(88vw,860px)}.classDeck{grid-template-columns:1fr}}
 @media(max-width:720px){.charGrid,.diffRow{grid-template-columns:1fr}.ascentBody{width:92vw}}
+/* Start New Run hub: primary deploy action plus archive cards. */
+.ascentBody.hub{display:grid;gap:1.1em;align-content:start}
+.ascentBody .hubStart{width:100%;padding:.8em 1em;font-size:1.6em}
+.ascentBody button.hubSecondary{width:100%;padding:.6em 1em;border:1px solid #354560;background:#0d1528d8;color:#fff;font:italic 800 1.1em/1 var(--cond);text-transform:uppercase;letter-spacing:.02em}
+.ascentBody button.hubSecondary:hover,.ascentBody button.hubSecondary:focus-visible{border-color:#66ebe1}
+.hubCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.7em}
+.ascentBody button.hubCard{display:grid;gap:.45em;text-align:left;padding:1em 1.1em;border:1px solid #354560;background:#0d1528d8;text-transform:none;letter-spacing:0}
+.ascentBody button.hubCard b{font:italic 800 1.3em/1 var(--cond);color:#fff;letter-spacing:.02em}
+.ascentBody button.hubCard small{display:block;font:500 .9em/1.35 var(--mono);color:#aeb3c6;text-transform:none;letter-spacing:.02em}
+.ascentBody button.hubCard:hover,.ascentBody button.hubCard:focus-visible{border-color:#66ebe1}

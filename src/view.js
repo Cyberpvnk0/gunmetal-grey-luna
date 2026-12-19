@@ -98,6 +98,7 @@ export class View{
     this.aim=new T.Vector3()
     this.quality=2;this.resolution=2;this.shadows=2;this.reflections=2;this.zoom=1;this.pressure=0;this.limited=false
     this.shake=0
+    this.calm=false
     this.lamps=[]
     s.add(new T.HemisphereLight(0xcce6ff,0xbb6291,1.65))
     for(const [c,i,x,y,z] of [[0x9cddff,2.1,-4,7,-6],[0xffbec6,1.42,5,5,3]]){
@@ -108,6 +109,7 @@ export class View{
  }
  configure(settings){
     this.portrait?.dispose();this.portrait=null
+    this.calm=!!settings.reduceMotion
     const valid=n=>Number.isInteger(n)&&n>=0&&n<=4
     this.quality=valid(settings.quality)?settings.quality:2
     for(const k of ['resolution','shadows','reflections'])this[k]=valid(settings[k])?settings[k]:this.quality
@@ -192,7 +194,7 @@ export class View{
       f.x+=(h.x*.83+mx*2.75-f.x)*k
       f.z+=(h.z-1.52-my*2.35-f.z)*k
       f.y=.18
-      const amount=this.shake
+      const amount=this.calm?0:this.shake
       this.shake*=Math.exp(-dt*23)
       const z=this.zoom*Math.max(1,1.51/cam.aspect)
       cam.position.set(f.x+amount*Math.sin(g.real*328),f.y+18.95*z,f.z+11.35*z+amount*Math.cos(g.real*421))

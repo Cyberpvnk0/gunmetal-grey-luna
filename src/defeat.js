@@ -39,6 +39,6 @@ export function defeat(g,save,guest=false){
    ${guest?'':`<button class="retryNow hot" data-act="endless">
      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 1 7M3 3v7h7"/></svg>${retry}<kbd>Enter</kbd></button>`}
    <nav>${buttons}</nav>
-   <div class="lastTape" aria-hidden="true"><span>NYC &nbsp; / &nbsp; ${chapters[g.level][2]}</span><span>${two(Math.floor(elapsed/60))}:${two(elapsed%60)} &nbsp; / &nbsp; Floor time</span></div>
+   <div class="lastTape" aria-hidden="true"><span>GUNMETAL GREY &nbsp; / &nbsp; ${chapters[g.level][2]}</span><span>${two(Math.floor(elapsed/60))}:${two(elapsed%60)} &nbsp; / &nbsp; Floor time</span></div>
  </section>`
 }

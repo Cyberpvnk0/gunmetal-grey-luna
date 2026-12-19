@@ -1,4 +1,4 @@
-import {classes,roleOf,starter,operators,skins,routes,dayKey,weekKey,dailySeed,challenges,freshProfile,careerLevel,needLevel,rewardProfile,races} from './ascent-data.js'
+import {classes,roleOf,starter,operators,skins,routes,dayKey,weekKey,challenges,freshProfile,careerLevel,needLevel,rewardProfile,races} from './ascent-data.js'
 import {buffs,newRun} from './run.js'
 import {runGear} from './melee.js'
 import {recipes} from './ascent-cards.js'
@@ -8,7 +8,7 @@ const button=(id,label,active=false,disabled=false)=>'<button data-act="asc-'+id
 const bar=(v,m)=>'<em><i style="width:'+Math.min(100,v/m*100)+'%"></i></em>'
 const safe=s=>String(s).replace(/[^a-zA-Z0-9 _-]/g,'')
 const hex=n=>'#'+Number(n||0).toString(16).padStart(6,'0')
-const views=['All time','Weekly','Daily','Co-op','My operator','Following','Kills','Score','Fastest 50','Clean floors','Live']
+const views=['All time','Weekly','Co-op','My operator','Following','Kills','Score','Fastest 50','Clean floors','Live']
 const store='bt.ascent.1'
 const classMeta={
  Gunner:{tag:'Ballistic Specialist',accent:'#ff4659',rgb:'255,70,89',loop:'Firearms · Focus',vital:'Balanced HP & Sprint'},
@@ -23,7 +23,6 @@ const routeMeta=[
 const modeChoices=[
  ['casual','Solo','Offline-ready standard run'],
  ['ranked','Ranked','Leaderboard ascent'],
- ['daily','Daily','Shared daily seed'],
  ['crew','Co-op','Squad ascent room']
 ]
 export function ascent({screen,game,show,save,enterRun,co,mode}){
@@ -77,9 +76,9 @@ export function ascent({screen,game,show,save,enterRun,co,mode}){
    const runRoute=override.route??selectedRoute
    const runMode=override.mode??type
    const options={mode:runMode,operator:runOp,skin:runSkin}
-   let seed=runMode==='daily'?dailySeed(dayKey()):undefined,ticket
+   let seed,ticket
    if(mode()==='ascent')draw()
-   if(runMode==='ranked'||runMode==='daily'){
+   if(runMode==='ranked'){
      try{
        await queue
        const res=await api('start',options)
@@ -113,16 +112,16 @@ export function ascent({screen,game,show,save,enterRun,co,mode}){
    hero.yaw=1.12
  }
  function board(){
-   const day=dayKey(),metric=['floor','floor','floor','floor','floor','floor','kills','score','seconds','clean','at'][filter]
-   const seen=new Set(),list=rows.filter(o=>o.mode===(filter===2?'daily':filter===3?'crew':'ranked')&&
-     (filter!==1||o.week===weekKey(day))&&(filter!==2||o.day===day)&&(filter!==4||o.operator===op)&&
-     (filter!==5||friends.includes(o.id)||o.id===id)&&(filter!==8||o.floor===50))
-     .sort((a,b)=>(filter===8?1:-1)*(a[metric]-b[metric])||b.at-a.at).filter(o=>{
+   const day=dayKey(),metric=['floor','floor','floor','floor','floor','kills','score','seconds','clean','at'][filter]
+   const seen=new Set(),list=rows.filter(o=>o.mode===(filter===2?'crew':'ranked')&&
+     (filter!==1||o.week===weekKey(day))&&(filter!==3||o.operator===op)&&
+     (filter!==4||friends.includes(o.id)||o.id===id)&&(filter!==7||o.floor===50))
+     .sort((a,b)=>(filter===7?1:-1)*(a[metric]-b[metric])||b.at-a.at).filter(o=>{
       if(seen.has(o.id))return false
-      seen.add(o.id);return filter!==10||o.live&&o.at>Date.now()-600000
+      seen.add(o.id);return filter!==9||o.live&&o.at>Date.now()-600000
      })
    return '<div class="tabs">'+views.map((s,i)=>button('filter-'+i,s,i===filter)).join('')+'</div><p>Updates every 5 seconds · Select a result for the build</p>'+
-    (list.map((o,i)=>'<div class="result">'+button('row-'+o.id,'<b>'+String(i+1).padStart(2,'0')+'</b> '+safe(o.name)+' · '+operators[o.operator].name+'<strong>Floor '+o.floor+' &nbsp; / &nbsp; '+(filter===8?o.seconds+'s':filter===7?o.score+' pts':filter===9?o.clean+' clean':o.kills+' kills')+'</strong>',o.id===id)+
+    (list.map((o,i)=>'<div class="result">'+button('row-'+o.id,'<b>'+String(i+1).padStart(2,'0')+'</b> '+safe(o.name)+' · '+operators[o.operator].name+'<strong>Floor '+o.floor+' &nbsp; / &nbsp; '+(filter===7?o.seconds+'s':filter===6?o.score+' pts':filter===8?o.clean+' clean':o.kills+' kills')+'</strong>',o.id===id)+
      (o.id===selected?'<p>'+o.build.map(safe).join(' · ')+'</p>'+button('friend-'+o.id,friends.includes(o.id)?'Unfollow':'Follow'):'')+'</div>').join('')||'<p>No results yet</p>')
  }
  async function refresh(){
@@ -169,7 +168,7 @@ export function ascent({screen,game,show,save,enterRun,co,mode}){
        </button>`
      }).join('')
      screen.innerHTML=`<section class="ascentBody wizard classStage">
-       <header><small>New Run &nbsp; / &nbsp; Step 1 of 2</small>${button('exit','Esc &nbsp; Title')}</header>
+       <header><small>New Run &nbsp; / &nbsp; Step 1 of 2</small>${button('exit','Esc &nbsp; Hub')}</header>
        ${stepper(1)}
        <h2>Select Class</h2>
        <p class="wizardLead">Choose your combat discipline. Each class features 100+ unique upgrades, bespoke weaponry, and a dedicated operator roster.</p>
@@ -227,6 +226,19 @@ export function ascent({screen,game,show,save,enterRun,co,mode}){
      return
    }
 
+   if(tab==='Hub'){
+     const cards=[['arsenal','Arsenal','Loadouts, gear and mods'],['asc-tab-Rankings','Rankings','Global floor leaderboard'],['asc-tab-Contracts','Contracts','Daily and weekly challenges'],['asc-tab-Profile','Profile','Callsign, milestones and keys']]
+       .map(([act,name,desc])=>`<button class="hubCard" data-act="${act}"><b>${name}</b><small>${desc}</small></button>`).join('')
+     screen.innerHTML=`<section class="ascentBody wide hub">
+       <header><small>The Ascent &nbsp; / &nbsp; ${p.xp} XP</small>${button('exit','Esc &nbsp; Title')}</header>
+       <h2>Play</h2>
+       ${rank}
+       ${save.run?`<button class="beginCta hubStart" data-act="asc-resume">Continue Run · Floor ${save.run.floor} →</button><button class="hubSecondary" data-act="asc-tab-Class">Start New Run</button>`:`<button class="beginCta hubStart" data-act="asc-tab-Class">Start New Run →</button>`}
+       <div class="hubCards">${cards}</div>
+       <div role="status">${message}</div>
+     </section>`
+     return
+   }
    let html=''
    if(tab==='Rankings')html=board()
    else if(tab==='Contracts')html=challenges().map(c=>'<article><small>'+(c.weekly?'Weekly':'Daily')+' +'+c.reward+' XP</small><b>'+c.name+'</b> · '+(p.challenges[c.key]||0)+' / '+c.goal+' '+({dry:'floors without stims',clean:'unhurt clears',elemental:'elemental eliminations',melee:'melee eliminations',kills:'kills',clears:'clears',bosses:'bosses'})[c.metric] +bar(p.challenges[c.key]||0,c.goal)+'</article>').join('')
@@ -234,7 +246,7 @@ export function ascent({screen,game,show,save,enterRun,co,mode}){
    else if(tab==='Threats')html=races.map(([f,n,t,place])=>'<article><small>Floor '+f+' · '+place+'</small><b>'+n+'</b> · '+t+'</article>').join('')
    else html='<h3>'+safe(p.name)+'</h3><p>'+p.kills+' kills · '+p.clears+' clears · '+p.bosses+' bosses · '+p.runs+' runs · '+Math.floor(p.seconds/60)+' min</p><p>Milestones &nbsp; '+(p.medals.join(' / ')||'Clear floor 10 to earn your first crest')+'</p><input maxlength="16" id="callsign" placeholder="Public name">'+button('name','Save name')+
      '<h3>Transfer profile</h3><p>Keep this key private. Anyone with it can use your profile. Save it before switching accounts. Run checkpoints stay on this device.</p>'+button('copy','Copy private key')+'<br><input type="password" autocomplete="off" id="privateKey" placeholder="Paste private key">'+button('import','Link profile')
-   screen.innerHTML='<section class="ascentBody wide"><header><small>The Ascent &nbsp; / &nbsp; '+p.xp+' XP</small>'+button('exit','Esc &nbsp; Title')+'</header><h2>'+tab+'</h2>'+rank+
+   screen.innerHTML='<section class="ascentBody wide"><header><small>The Ascent &nbsp; / &nbsp; '+p.xp+' XP</small>'+button('exit','Esc &nbsp; Hub')+'</header><h2>'+tab+'</h2>'+rank+
     '<nav>'+['Rankings','Contracts','Evolutions','Threats','Profile'].map(t=>button('tab-'+t,t,t===tab)).join('')+'<button data-act="asc-tab-Class" class="startNav">New Run →</button></nav><div role="status">'+message+'</div>'+html+'</section>'
  }
  // Live 3D operator preview on hovering/focusing a class card during Step 1.
@@ -252,6 +264,7 @@ export function ascent({screen,game,show,save,enterRun,co,mode}){
    if(a==='exit'){
      if(tab==='Character'){tab='Class';return draw()}
      if(tab==='Replace'){tab='Character';return draw()}
+     if(tab!=='Hub'){tab='Hub';screen.scrollTop=0;return draw()}
      game().hero.gun=0;game().hero.bladeKind=undefined;delete game().hero.operator;delete game().hero.skin;game().hero.yaw=2.18
      return show('title')
    }

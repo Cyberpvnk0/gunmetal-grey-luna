@@ -26,7 +26,7 @@ function fallback(){
  screen.innerHTML='<section><h2>Scene unavailable</h2><p>Gunmetal Grey needs WebGL 2. Check hardware acceleration and reload to return to the menu.</p><button class="entry hot" data-act="reload">Reload</button></section>'
  screen.className='error'
 }
-const settings={volume:1,sfx:1,music:1,blood:true,shake:true,quality:2,resolution:-1,shadows:-1,reflections:-1,easy:false,fpsCap:244,displayRevision:1,audioRevision:1,showFps:false}
+const settings={volume:1,sfx:1,music:1,blood:true,shake:true,quality:2,resolution:-1,shadows:-1,reflections:-1,easy:false,fpsCap:244,displayRevision:1,audioRevision:1,showFps:false,reduceMotion:false}
 const save={run:null,bestFloor:0,bestScore:0,guns:[0],active:false,unlocked:0,at:0,equipped:0,score:0,longest:0}
 try{
  const record=JSON.parse(localStorage.getItem(key))
@@ -392,7 +392,7 @@ function action(a){
    toggleFullscreen()
  }else if(a==='endless'){
    if(!g.hero.title)leave()
-   climb.open('Class')
+   climb.open('Hub')
  }else if(a==='rankings'||a==='contracts'||a==='profile'){
    if(!g.hero.title)leave()
    climb.open(a[0].toUpperCase()+a.slice(1))
@@ -462,6 +462,7 @@ screen.addEventListener('input',e=>{
    }
  }
  if(type==='select-one')v.configure(settings)
+ if(k==='reduceMotion'){v.calm=checked;document.documentElement.classList.toggle('calm',checked)}
  dirty=true;sound.update(g,0,false,settings.volume,settings.music,settings.sfx);store()
 })
 // Button chords can end on a different layer when a draft interrupts play.
@@ -664,8 +665,9 @@ function frame(now){
  }
 }
 async function start(){
- screen.innerHTML='<div class="kicker"><i></i> GUNMETAL GREY &nbsp; / &nbsp; NEW YORK</div>'
+ screen.innerHTML='<div class="kicker"><i></i> GUNMETAL GREY</div>'
  v=new View(canvas);v.configure(settings)
+ document.documentElement.classList.toggle('calm',!!settings.reduceMotion)
  v.onResize=()=>{if(mode==='settings')syncResolution(v,settings)}
  fx=new Effects(v);figures=cast(v.scene);hud=new HUD();hud.resize()
  await document.fonts.load('900 85px "Barlow Condensed"')

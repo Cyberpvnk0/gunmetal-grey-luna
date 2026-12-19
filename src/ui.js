@@ -54,7 +54,6 @@ export function modelArt(id,r){
 }
 function art(g){return `<svg class="gun" viewBox="0 0 100 48" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${arsenal[g]?.path??gunPath(g)}"/></svg>`}
 const symbols={
-  daily:'M3 5h18v16H3ZM7 2v6m10-6v6M3 10h18m-13 5 3 3 5-6',
   trophy:'M6 3h12v5c0 9-12 9-12 0ZM6 5H2c0 6 3 7 6 7m10-7h4c0 6-3 7-6 7m-4 3v5m-5 1h10',
   coop:'M6 7a3 3 0 1 0 .01 0M2 20v-2a4 4 0 0 1 8 0v2m7-18v10m-5-5h10M13 17h8',
   campaign:'M3 5H21V19H3ZM6 8h12v6H6zM8 14l-2 5m10-5 2 5M10 11H8m8 0h-2',
@@ -88,16 +87,13 @@ const back=`<button data-act="back" class="back"><kbd>Esc</kbd> Back</button>`
 const kicker=(n,tail)=>`<div class="kicker"><i></i>${n} <b> / </b> ${tail}</div>`
 function title(save,set){
  return `<section class="splash">
- <h1 class="gunmetal" aria-label="Gunmetal Grey"><span>GUNMETAL</span><span>GREY</span></h1>
+ <h1 class="logo" aria-label="Gunmetal Grey"><b>GUNMETAL</b><em>GREY</em></h1>
  <nav>
  ${save.run?button('Resume Run <small>F'+num(save.run.floor)+'</small>','resume-run',true):''}
- ${button('Start New Run','endless',!save.run)}
+ ${button('Play','endless',!save.run)}
  ${button('Multiplayer','multiplayer')}
  ${button('Settings','settings')}</nav>
- <div class="archives"><button data-act="arsenal">Arsenal</button><button data-act="rankings">Rankings</button><button data-act="contracts">Contracts</button><button data-act="profile">Profile</button></div>
- ${save.bestFloor?`<div class="best">Best floor <b>${num(save.bestFloor)}</b> &nbsp; / &nbsp; Best score <b>${money(save.bestScore)}</b></div>`:''}
- </section><div class="stamp">${set.music&&set.volume?'<i class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></i><span>Midnight Manhattan &nbsp; · &nbsp; Alec Wyld</span>':'Manhattan &nbsp; // &nbsp; New York'}</div>
- <div class="utility"><button data-act="controls"><kbd>H</kbd> Controls</button><button data-act="full" aria-label="Fullscreen"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M2 7V2h5m6 0h5v5m0 6v5h-5m-6 0H2v-5"/></svg></button></div>`
+ </section>`
 }
 // Keep the selected scaling mode across resizes, including when two caps
 // yield the same number of pixels in the current browser window.
@@ -117,7 +113,7 @@ export function syncResolution(view,set){
  const actual=gl.drawingBufferWidth+' × '+gl.drawingBufferHeight
  el('renderSize').textContent=actual+(view.limited&&sizes[2]!==actual?' · Reduced for performance':'')
 }
-function settingsPage(set){
+function settingsPage(set,g,playing){
  const range=(key,label)=>{
    const value=Math.round(set[key]*100)
    return `<label class="mix">${symbol(key)}${label}<input type="range" data-key="${key}" value="${value}" style="--amount:${value}%" min="0" max="100"><output>${value}%</output></label>`
@@ -129,26 +125,37 @@ function settingsPage(set){
    const option=(v,title)=>`<option value="${v}" ${active===v?'selected':''}>${title}</option>`
    return `<label class="graphics ${preset?'preset':''}">${label}<select data-key="${key}">${preset?'':option(-1,'Use preset')}${levels.map((name,i)=>option(i,name)).join('')}</select></label>`
  }
- return `<div class="options">
-   <div>
-     <h3>Audio</h3>${range('volume','Master sound')}${range('sfx','Sound effects')}${range('music','Music')}
-     <h3>Gameplay</h3>
-     ${check('blood','Blood & gore')}${check('shake','Camera kick')}
-   </div>
-   <div class="display">
-     <h3>Display</h3>
-     <label class="toggle"><span>Fullscreen</span><input id="fullscreen" type="checkbox" aria-describedby="fullNote"><output></output></label>
-     <small id="fullNote" role="status" hidden></small>
-     <label class="graphics">FPS cap<select data-key="fpsCap">${fpsCaps.map(n=>
-       `<option value="${n}" ${n===set.fpsCap?'selected':''}>${n?n+' FPS':'Uncapped'}</option>`).join('')}</select></label>
-     ${check('showFps','Show FPS')}
-     <h3>Graphics</h3>
+ // Tabs are CSS-only radio inputs, so switching never re-renders the page.
+ const tabs=[['graphics','Graphics'],['display','Display'],['audio','Audio'],['gameplay','Gameplay'],['access','Accessibility'],['controls','Controls']]
+ return `<div class="setTabs">
+   ${tabs.map(([id],i)=>`<input type="radio" name="settingsTab" id="st-${id}"${i?'':' checked'}>`).join('')}
+   <div class="tabBar" role="group" aria-label="Settings sections">${tabs.map(([id,name])=>`<label for="st-${id}">${name}</label>`).join('')}</div>
+   <div class="panes options">
+    <div class="pane pane-graphics">
      ${quality('quality','Quality preset')}
      <div class="gpu"><span></span><small>Insane puts a heavy load on your GPU.</small></div>
      <label class="graphics resolution">Resolution<select id="renderResolution" data-key="resolution" aria-describedby="renderSize"></select></label>
      <div class="renderReadout">Rendering at <output id="renderSize"></output></div>
      ${quality('shadows','Shadows')}${quality('reflections','Reflections')}
      <small>Changing quality resets resolution, shadows and reflections.</small>
+    </div>
+    <div class="pane pane-display">
+     <label class="toggle"><span>Fullscreen</span><input id="fullscreen" type="checkbox" aria-describedby="fullNote"><output></output></label>
+     <small id="fullNote" role="status" hidden></small>
+     <label class="graphics">FPS cap<select data-key="fpsCap">${fpsCaps.map(n=>
+       `<option value="${n}" ${n===set.fpsCap?'selected':''}>${n?n+' FPS':'Uncapped'}</option>`).join('')}</select></label>
+     ${check('showFps','Show FPS')}
+    </div>
+    <div class="pane pane-audio">
+     ${range('volume','Master sound')}${range('sfx','Sound effects')}${range('music','Music')}
+    </div>
+    <div class="pane pane-gameplay">
+     ${check('blood','Blood & gore')}${check('shake','Camera kick')}
+    </div>
+    <div class="pane pane-access">
+     ${check('reduceMotion','Reduce motion','Turns off camera kick and calms menu and HUD transitions.')}
+    </div>
+    <div class="pane pane-controls">${controlsPage(g,playing)}</div>
    </div>
  </div>`
 }
@@ -468,10 +475,10 @@ export function page(mode,g,save,set,playing){
  case 'down':screen.innerHTML=defeat(g,save);return
  case 'controls':heading='Controls';html=controlsPage(g,playing);break
  case 'arsenal':heading='Arsenal';html=arsenalPage(save,g,playing);break
- case 'settings':heading='Settings';html=settingsPage(set);break
+ case 'settings':heading='Settings';html=settingsPage(set,g,playing);break
  case 'pause':screen.innerHTML=runPage(g,save,false);return
  }
- screen.innerHTML=`<section class="sheet${mode==='arsenal'?(g.run?' catalogue':playing?'':' showcase'):''}"><header>${kicker('GUNMETAL GREY','NYC')}${back}</header><h2>${heading}</h2>${html}</section>`
+ screen.innerHTML=`<section class="sheet${mode==='arsenal'?(g.run?' catalogue':playing?'':' showcase'):''}"><header><div class="kicker"><i></i>GUNMETAL GREY</div>${back}</header><h2>${heading}</h2>${html}</section>`
  if(mode==='arsenal')mountThumbnails(screen)
 }
 // Update the native range fill without rebuilding the settings view.
